@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "youngjinglass",
+	"compatibility_date": "2026-12-16",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// 자기 참조 서비스 바인딩: service 값은 위 name과 같아야 함
+			// https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "youngjinglass"
+		}
+	],
+	// R2 증분 캐시(ISR)를 쓸 때 버킷 생성 후 주석 해제 + open-next.config.ts 함께 수정
+	// "r2_buckets": [
+	// 	{
+	// 		"binding": "NEXT_INC_CACHE_R2_BUCKET",
+	// 		"bucket_name": "youngjinglass-opennext-cache"
+	// 	}
+	// ],
+	"images": {
+		// next/image 최적화
+		// https://opennext.js.org/cloudflare/howtos/image
+		"binding": "IMAGES"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

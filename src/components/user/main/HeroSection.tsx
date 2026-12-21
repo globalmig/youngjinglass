@@ -1,0 +1,117 @@
+"use client";
+
+/**
+ * 메인 Hero — Figma 'Hero' (배경 사진 슬라이드 + 고정 문구 + 진행 막대·이전/다음)
+ * - 배경만 Swiper(fade)로 바뀌고 문구는 고정입니다. 5초마다 자동 넘김, 마우스를 올리면 멈춥니다.
+ * - 진행 막대: 현재 순서/전체 비율(Figma 1/3 = 67px / 200px).
+ * - 배경 사진: public/images/main/hero-1~3.webp (클라이언트 제공 현장 사진, 2560×1920 webp)
+ * - 애니메이션(Figma 주석): 배경 preset: parallax / 문구 group order 1 / 진행 막대·이전·다음 group order 2
+ */
+import Image from "next/image";
+import { useState } from "react";
+import { Autoplay, EffectFade } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
+import "swiper/css/effect-fade";
+import { Button } from "@/components/common/Button";
+import { Icon } from "@/components/common/Icon";
+import { ROUTES } from "@/constants/routes";
+import { MotionScope, Parallax, Reveal, RevealItem } from "@/lib/motion";
+
+const SLIDES = ["/images/main/hero-1.webp", "/images/main/hero-2.webp", "/images/main/hero-3.webp"];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function HeroSection() {
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [index, setIndex] = useState(0);
+
+  return (
+    <MotionScope aria-label="메인 비주얼" className="relative isolate flex h-svh min-h-[640px] flex-col bg-gray-900 lg:min-h-[800px]">
+      <Parallax className="-z-20">
+        <Swiper
+          modules={[Autoplay, EffectFade]}
+          effect="fade"
+          fadeEffect={{ crossFade: true }}
+          speed={800}
+          loop
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          allowTouchMove={false}
+          onSwiper={setSwiper}
+          onSlideChange={(s) => setIndex(s.realIndex)}
+          className="size-full"
+        >
+          {SLIDES.map((src, i) => (
+            <SwiperSlide key={src}>
+              <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </Parallax>
+      {/* 글자 가독성용 그라데이션 (Figma: gray/900 84% → 30%) */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-gray-950/95 via-gray-950/42  to-gray-950/72" />
+
+      <div className="flex flex-1 flex-col justify-end px-gutter pt-header pb-16 lg:pb-30">
+        <Reveal preset="group" order={1} className="flex flex-col items-start gap-5 text-white lg:gap-8">
+          <RevealItem as="p" className="text-eyebrow text-white/70">
+            SINCE 1990 · IMPORTED AUTO GLASS
+          </RevealItem>
+          <RevealItem as="h2" className="text-display-1">
+            35년의 기술로
+            <br />
+            수입차 유리를 책임집니다
+          </RevealItem>
+          <RevealItem as="p" className="text-body-l text-white/80">
+            BENZ · BMW · AUDI 등 공식 서비스센터가 믿고 맡기는
+            <br className="hidden md:block" /> 수입자동차 유리 전문 기업, 영진안전유리입니다.
+          </RevealItem>
+          <RevealItem className="flex flex-wrap gap-3 pt-2 lg:pt-4">
+            <Button href={ROUTES.support.inquiry}>견적·예약 문의</Button>
+            <Button variant="outline-light" href={ROUTES.support.inquiry}>
+              기업 제휴 문의
+            </Button>
+          </RevealItem>
+        </Reveal>
+      </div>
+
+      <Reveal preset="group" order={2} className="flex items-center justify-between px-gutter pb-10 lg:pb-18">
+        <RevealItem className="flex items-center gap-5 text-base leading-[1.4] font-bold tracking-[-0.005em] text-white">
+          <span aria-live="polite">
+            <span className="sr-only">현재 슬라이드 </span>
+            {pad(index + 1)}
+          </span>
+          <span aria-hidden className="relative h-0.5 w-30 overflow-hidden bg-white lg:w-50">
+            <span className="absolute inset-y-0 left-0 bg-brand-primary transition-[width] duration-700 ease-in-out" style={{ width: `${((index + 1) / SLIDES.length) * 100}%` }} />
+          </span>
+          <span>
+            <span className="sr-only">전체 </span>
+            {pad(SLIDES.length)}
+          </span>
+        </RevealItem>
+        <RevealItem className="flex gap-3 lg:gap-5">
+          <button
+            type="button"
+            onClick={() => swiper?.slidePrev()}
+            aria-label="이전 슬라이드"
+            className="flex size-11 items-center justify-center rounded-full text-white inset-ring inset-ring-white transition-colors hover:bg-white hover:text-gray-900 lg:size-13"
+          >
+            <Icon name="arrow_back" className="size-5.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => swiper?.slideNext()}
+            aria-label="다음 슬라이드"
+            className="flex size-11 items-center justify-center rounded-full text-white inset-ring inset-ring-white transition-colors hover:bg-white hover:text-gray-900 lg:size-13"
+          >
+            <Icon name="arrow_forward" className="size-5.5" />
+          </button>
+        </RevealItem>
+      </Reveal>
+    </MotionScope>
+  );
+}

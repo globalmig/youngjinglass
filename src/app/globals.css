@@ -1,0 +1,5 @@
+/* 전역 CSS 진입점: Tailwind → 디자인 토큰 → 기본 스타일 → 모션 순 */
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/motion.css";

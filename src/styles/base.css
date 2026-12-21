@@ -1,0 +1,56 @@
+/*
+ * 전역 기본 스타일과 반응형 토큰
+ * 기본값은 모바일, lg 값은 Figma 데스크톱(1920px) 기준입니다. md·xl은 그 사이를 잇는 값입니다.
+ */
+
+@layer base {
+  :root {
+    /* 좌우 최소 여백: 좁은 화면에서 쓰는 값. 넓은 화면에서는 --spacing-gutter 계산값(최대 240px)이 적용됩니다. */
+    --gutter-min: 20px;
+    /* 섹션 상하 여백 (PC 160px = Figma spacing/section) */
+    --spacing-section: 80px;
+    /* 헤더 높이 (PC 88px = Figma Header) */
+    --spacing-header: 64px;
+    /* 본문 글자 크기 (PC 값은 tokens.css) */
+    --text-body-l: 1.125rem; /* 18px → lg부터 20px */
+    --text-body-m: 1rem; /* 16px → md부터 18px */
+
+    @variant md {
+      --gutter-min: 40px;
+      --spacing-section: 120px;
+      --text-body-m: 1.125rem;
+    }
+
+    @variant lg {
+      --gutter-min: 64px;
+      --spacing-section: 160px;
+      --spacing-header: 88px;
+      --text-body-l: 1.25rem;
+    }
+
+    @variant xl {
+      --gutter-min: 80px;
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-body-s text-gray-900 antialiased;
+    /* 한글 단어 단위 줄바꿈, 긴 영문·URL은 넘치지 않게 끊습니다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    @apply bg-brand-primary text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
