@@ -19,15 +19,17 @@
 	// 문의 양식의 Turnstile 키는 여기 적지 않습니다. 로컬은 .dev.vars(Cloudflare 공개 시험 키), 배포는 고객사 계정에서
 	// 위젯을 만든 뒤 wrangler secret put TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY 로 등록합니다. 없으면 문의가 접수되지 않습니다.
 	// 작업 사례·문의 데이터. 로컬 데이터는 npm run db:local로 만듭니다.
-	// 배포 전에 고객사 계정에서 D1을 만들고 database_id를 추가해야 합니다(로컬 데이터는 다시 만들어야 함).
+	// preview_database_id는 로컬 데이터의 저장 위치를 정합니다. 바꾸면 로컬 DB가 빈 상태로 시작합니다.
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "youngjinglass",
+			"database_id": "d903d8cc-a3a5-4e33-8e8c-9cebe71ec86f",
+			"preview_database_id": "DB",
 			"migrations_dir": "migrations"
 		}
 	],
-	// 게시물 사진 (주소: /media/{키}, src/app/media). 배포 전에 고객사 계정에서 버킷을 만들고 로컬 사진을 올려야 합니다.
+	// 게시물 사진 (주소: /media/{키}, src/app/media).
 	"r2_buckets": [
 		{
 			"binding": "MEDIA",
