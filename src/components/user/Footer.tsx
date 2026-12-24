@@ -50,15 +50,15 @@ export function Footer() {
             <span className="block md:inline">사업자등록번호 {COMPANY.businessNumber}</span>
           </p>
           <p>
-            <span className="block xl:inline">{COMPANY.address}</span>
-            <span aria-hidden className="mx-2 hidden xl:inline">
+            <span className="block lg:inline">{COMPANY.address}</span>
+            <span aria-hidden className="mx-2 hidden lg:inline">
               |
             </span>
-            <span className="block md:inline">T. {COMPANY.telDisplay}</span>
+            <span className="block whitespace-nowrap md:inline">T. {COMPANY.telDisplay}</span>
             <Divider />
-            <span className="block md:inline">F. {COMPANY.fax}</span>
+            <span className="block whitespace-nowrap md:inline">F. {COMPANY.fax}</span>
             <Divider />
-            <span className="block md:inline">
+            <span className="block whitespace-nowrap md:inline">
               E. <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </span>
           </p>

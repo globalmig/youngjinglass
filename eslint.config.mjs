@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // wrangler types로 생성되는 파일
     "cloudflare-env.d.ts",
+    // OpenNext·wrangler 빌드 산출물
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 

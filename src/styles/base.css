@@ -1,12 +1,18 @@
 /*
  * 전역 기본 스타일과 반응형 토큰
- * 기본값은 모바일, lg 값은 Figma 데스크톱(1920px) 기준입니다. md·xl은 그 사이를 잇는 값입니다.
+ * 기본값은 모바일, md는 태블릿, lg는 데스크탑(Figma 1920px 기준)입니다.
  */
 
 @layer base {
   :root {
     /* 좌우 최소 여백: 좁은 화면에서 쓰는 값. 넓은 화면에서는 --spacing-gutter 계산값(최대 240px)이 적용됩니다. */
     --gutter-min: 20px;
+    /*
+     * 그리드 (거터 없음): 모바일 4 · 태블릿(md) 6 · 데스크탑(lg) 12칼럼
+     * --grid-unit = 본문 폭 ÷ 칼럼 수. 1920px 화면에서 120px입니다. 너비는 아래 w-grid-* 유틸리티로 지정합니다.
+     */
+    --grid-columns: 4;
+    --grid-unit: calc(min(var(--container-content), 100vw - var(--gutter-min) * 2) / var(--grid-columns));
     /* 섹션 상하 여백 (PC 160px = Figma spacing/section) */
     --spacing-section: 80px;
     /* 헤더 높이 (PC 88px = Figma Header) */
@@ -17,19 +23,17 @@
 
     @variant md {
       --gutter-min: 40px;
+      --grid-columns: 6;
       --spacing-section: 120px;
       --text-body-m: 1.125rem;
     }
 
     @variant lg {
-      --gutter-min: 64px;
+      --gutter-min: clamp(48px, 4.44vw, 80px); /* 1024px → 48px, 1440px → 64px */
+      --grid-columns: 12;
       --spacing-section: 160px;
       --spacing-header: 88px;
       --text-body-l: 1.25rem;
-    }
-
-    @variant xl {
-      --gutter-min: 80px;
     }
   }
 
@@ -53,4 +57,39 @@
     outline: 2px solid var(--color-brand-primary);
     outline-offset: 2px;
   }
+
+  /*
+   * 자동 완성으로 채운 입력칸의 하늘색 배경 없애기
+   * 브라우저가 background-color를 !important로 고정하므로 안쪽 그림자로 덮습니다.
+   */
+  :is(input, textarea, select):autofill {
+    box-shadow: inset 0 0 0 100px var(--color-white);
+    -webkit-text-fill-color: var(--color-gray-900);
+  }
+}
+
+/*
+ * 그리드 단위 너비·간격: w-grid-5 = 5칼럼
+ *   두 칼럼(5·1·6): 부모 lg:flex-row lg:justify-between, 왼쪽 lg:w-grid-5, 오른쪽 lg:w-grid-6
+ *   간격 1칼럼은 남는 공간으로 둡니다. 100vw에는 스크롤바 폭이 들어가므로, 간격까지 고정하면 넘칠 수 있습니다.
+ */
+@utility w-grid-* {
+  width: calc(var(--grid-unit) * --value(number));
+}
+@utility max-w-grid-* {
+  max-width: calc(var(--grid-unit) * --value(number));
+}
+/*
+ * 데스크탑 카드 목록: lg:grid-cols-max-4 = 최대 4열 (간격 24px = gap-6)
+ * 한 칸이 --column-min(기본 260px)보다 좁아지면 브레이크포인트 없이 열 수가 줄어듭니다.
+ */
+@utility grid-cols-max-* {
+  --columns: --value(integer);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(var(--column-min, 16.25rem), (100% - 1.5rem * (var(--columns) - 1)) / var(--columns)), 1fr)
+  );
+}
+@utility gap-x-grid-* {
+  column-gap: calc(var(--grid-unit) * --value(number));
 }

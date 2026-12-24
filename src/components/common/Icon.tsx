@@ -14,11 +14,27 @@ import ArrowForward from "@material-design-icons/svg/filled/arrow_forward.svg";
 import Call from "@material-design-icons/svg/filled/call.svg";
 import Chat from "@material-design-icons/svg/filled/chat.svg";
 import ChatBubble from "@material-design-icons/svg/filled/chat_bubble.svg";
+import Check from "@material-design-icons/svg/filled/check.svg";
+import CheckCircle from "@material-design-icons/svg/filled/check_circle.svg";
+import ChevronLeft from "@material-design-icons/svg/filled/chevron_left.svg";
+import ChevronRight from "@material-design-icons/svg/filled/chevron_right.svg";
+import Close from "@material-design-icons/svg/filled/close.svg";
 import DirectionsCar from "@material-design-icons/svg/filled/directions_car.svg";
+import ErrorIcon from "@material-design-icons/svg/filled/error.svg";
+import Event from "@material-design-icons/svg/filled/event.svg";
 import EventAvailable from "@material-design-icons/svg/filled/event_available.svg";
+import ExpandLess from "@material-design-icons/svg/filled/expand_less.svg";
+import ExpandMore from "@material-design-icons/svg/filled/expand_more.svg";
+import LocalCarWash from "@material-design-icons/svg/filled/local_car_wash.svg";
 import LocationOn from "@material-design-icons/svg/filled/location_on.svg";
 import NorthEast from "@material-design-icons/svg/filled/north_east.svg";
+import Payments from "@material-design-icons/svg/filled/payments.svg";
 import Schedule from "@material-design-icons/svg/filled/schedule.svg";
+import Search from "@material-design-icons/svg/filled/search.svg";
+import Speed from "@material-design-icons/svg/filled/speed.svg";
+import Warning from "@material-design-icons/svg/filled/warning.svg";
+import WbSunny from "@material-design-icons/svg/filled/wb_sunny.svg";
+import Window from "@material-design-icons/svg/filled/window.svg";
 
 const ICONS = {
   arrow_back: ArrowBack,
@@ -26,11 +42,27 @@ const ICONS = {
   call: Call,
   chat: Chat,
   chat_bubble: ChatBubble,
+  check: Check,
+  check_circle: CheckCircle,
+  chevron_left: ChevronLeft,
+  chevron_right: ChevronRight,
+  close: Close,
   directions_car: DirectionsCar,
+  error: ErrorIcon,
+  event: Event,
   event_available: EventAvailable,
+  expand_less: ExpandLess,
+  expand_more: ExpandMore,
+  local_car_wash: LocalCarWash,
   location_on: LocationOn,
   north_east: NorthEast,
+  payments: Payments,
   schedule: Schedule,
+  search: Search,
+  speed: Speed,
+  warning: Warning,
+  wb_sunny: WbSunny,
+  window: Window,
 } as const;
 
 export type IconName = keyof typeof ICONS;

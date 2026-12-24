@@ -16,13 +16,29 @@
 			"service": "youngjinglass"
 		}
 	],
-	// R2 증분 캐시(ISR)를 쓸 때 버킷 생성 후 주석 해제 + open-next.config.ts 함께 수정
-	// "r2_buckets": [
-	// 	{
-	// 		"binding": "NEXT_INC_CACHE_R2_BUCKET",
-	// 		"bucket_name": "youngjinglass-opennext-cache"
-	// 	}
-	// ],
+	// 문의 양식의 Turnstile 키는 여기 적지 않습니다. 로컬은 .dev.vars(Cloudflare 공개 시험 키), 배포는 고객사 계정에서
+	// 위젯을 만든 뒤 wrangler secret put TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY 로 등록합니다. 없으면 문의가 접수되지 않습니다.
+	// 작업 사례·문의 데이터. 로컬 데이터는 npm run db:local로 만듭니다.
+	// 배포 전에 고객사 계정에서 D1을 만들고 database_id를 추가해야 합니다(로컬 데이터는 다시 만들어야 함).
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "youngjinglass",
+			"migrations_dir": "migrations"
+		}
+	],
+	// 게시물 사진 (주소: /media/{키}, src/app/media). 배포 전에 고객사 계정에서 버킷을 만들고 로컬 사진을 올려야 합니다.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "youngjinglass-media"
+		}
+		// R2 증분 캐시(ISR)를 쓸 때 버킷 생성 후 주석 해제 + open-next.config.ts 함께 수정
+		// ,{
+		// 	"binding": "NEXT_INC_CACHE_R2_BUCKET",
+		// 	"bucket_name": "youngjinglass-opennext-cache"
+		// }
+	],
 	"images": {
 		// next/image 최적화
 		// https://opennext.js.org/cloudflare/howtos/image
