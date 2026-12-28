@@ -4,6 +4,7 @@ import { ContactInfoList } from "@/components/user/ContactInfoList";
 import { InquiryForm } from "@/components/user/inquiry/InquiryForm";
 import { SupportTitle } from "@/components/user/SupportTitle";
 import { toInquiryType } from "@/lib/inquiry";
+import { getCompany } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "견적·예약 문의",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default async function InquiryPage({ searchParams }: PageProps<"/support/inquiry">) {
   const { type } = await searchParams;
   const { env } = await getCloudflareContext({ async: true });
+  const { mainTel, telHref, hours } = await getCompany();
 
   return (
     <main id="main">
@@ -35,7 +37,11 @@ export default async function InquiryPage({ searchParams }: PageProps<"/support/
           <ContactInfoList />
         </section>
         <div className="lg:w-grid-8">
-          <InquiryForm defaultType={toInquiryType(type)} turnstileSiteKey={env.TURNSTILE_SITE_KEY} />
+          <InquiryForm
+            defaultType={toInquiryType(type)}
+            turnstileSiteKey={env.TURNSTILE_SITE_KEY}
+            company={{ mainTel, telHref, hours }}
+          />
         </div>
       </div>
     </main>

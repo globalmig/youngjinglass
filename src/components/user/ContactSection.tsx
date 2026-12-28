@@ -2,30 +2,26 @@
  * 공통 Contact — Figma 'Contact' 컴포넌트. 메인과 하위 페이지의 푸터 위에 둡니다.
  * (브랜드 배경: 제목 + 문의 버튼 3개 / 운영 시간·주소·전화)
  * 애니메이션(Figma 주석): 컴포넌트 preset: single(내용 전체가 한 번에 등장, 배경은 고정)
- * 운영 시간은 임시 문구입니다(constants/site.ts, 클라이언트 확인 필요).
  */
 import { Button } from "@/components/common/Button";
 import { Icon, type IconName } from "@/components/common/Icon";
 import { ROUTES } from "@/constants/routes";
-import { COMPANY, SNS, TEL_HREF } from "@/constants/site";
 import { MotionScope, Reveal } from "@/lib/motion";
-
-const INFO: {
-  icon: IconName;
-  label: string;
-  value: readonly string[] | string;
-}[] = [
-  { icon: "schedule", label: "운영 시간", value: COMPANY.hours },
-  { icon: "location_on", label: "주소", value: COMPANY.roadAddress },
-  { icon: "call", label: "전화", value: COMPANY.telDisplay },
-];
+import { getCompany } from "@/lib/site";
 
 /** 카카오톡 로고. 버튼 글자색(호버 포함)을 따르도록 SVG를 마스크로 씁니다. */
 const KakaoIcon = () => (
   <span aria-hidden className="size-5 shrink-0 bg-current mask-[url(/icons/kakao-channel.svg)] mask-contain mask-no-repeat" />
 );
 
-export function ContactSection() {
+export async function ContactSection() {
+  const { hours, roadAddress, tel, telHref, kakao } = await getCompany();
+  const info: { icon: IconName; label: string; value: string[] | string }[] = [
+    { icon: "schedule", label: "운영 시간", value: hours },
+    { icon: "location_on", label: "주소", value: roadAddress },
+    { icon: "call", label: "전화", value: tel },
+  ];
+
   return (
     <MotionScope className="bg-brand-primary px-gutter py-16 text-white lg:py-24">
       <Reveal className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-0">
@@ -36,17 +32,19 @@ export function ContactSection() {
             <Button variant="white" icon="north_east" href={ROUTES.support.inquiry} className="text-gray-900!">
               홈페이지 간편문의
             </Button>
-            <Button variant="outline-light" icon={null} leadingIcon={<KakaoIcon />} href={SNS.kakao.href}>
-              카카오채널
-            </Button>
-            <Button variant="outline-light" icon={null} leadingIcon="call" href={TEL_HREF}>
+            {kakao && (
+              <Button variant="outline-light" icon={null} leadingIcon={<KakaoIcon />} href={kakao}>
+                카카오채널
+              </Button>
+            )}
+            <Button variant="outline-light" icon={null} leadingIcon="call" href={telHref}>
               전화 문의
             </Button>
           </div>
         </div>
 
         <dl className="flex flex-col gap-4 border-t border-white pt-10 lg:w-grid-6 lg:border-t-0 lg:border-l lg:py-0 lg:pl-16">
-          {INFO.map((row) => (
+          {info.map((row) => (
             <div
               key={row.label}
               className={`flex gap-3 ${typeof row.value === "string" ? "items-center" : "items-start"}`}

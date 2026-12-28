@@ -12,46 +12,33 @@ import { submitInquiry } from "@/app/(user)/support/inquiry/actions";
 import { Button } from "@/components/common/Button";
 import { Choice, ChoiceGroup, Field, FieldError } from "@/components/common/Field";
 import { Icon } from "@/components/common/Icon";
+import { PhoneField } from "@/components/common/PhoneField";
+import { QuoteFields } from "@/components/common/QuoteFields";
 import { ROUTES } from "@/constants/routes";
-import { COMPANY, TEL_HREF } from "@/constants/site";
 import {
-  GLASS_PARTS,
+  focusFirstError,
   INQUIRY_MAX,
   INQUIRY_TYPES,
   readInquiry,
-  SERVICE_METHODS,
   validateInquiry,
   type InquiryErrors,
-  type InquiryField,
   type InquiryType,
-  toPhoneDigits,
 } from "@/lib/inquiry";
+import type { Company } from "@/lib/site";
 import { useTurnstile } from "@/lib/useTurnstile";
 
-/** 화면에 놓인 순서. 첫 번째 오류로 이동할 때 씁니다. */
-const FIELD_ORDER: InquiryField[] = [
-  "name",
-  "phone",
-  "email",
-  "car",
-  "plate",
-  "vin",
-  "parts",
-  "method",
-  "region",
-  "message",
-  "agree",
-];
+/** 화면에 안내하는 연락처 (관리자 회사 정보) */
+type ContactInfo = Pick<Company, "mainTel" | "telHref" | "hours">;
 
 interface InquiryFormProps {
   defaultType: InquiryType;
   turnstileSiteKey?: string;
+  company: ContactInfo;
 }
 
-export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps) {
+export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [type, setType] = useState<InquiryType>(defaultType);
-  const [method, setMethod] = useState("");
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "failed" | "done">("idle");
   const { containerRef, getToken, dispose } = useTurnstile(turnstileSiteKey);
@@ -59,8 +46,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
 
   const showErrors = (next: InquiryErrors) => {
     setErrors(next);
-    const first = FIELD_ORDER.find((name) => next[name]);
-    if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    focusFirstError(formRef.current, next);
   };
 
   /** 고친 항목의 오류 문구를 지웁니다. */
@@ -103,17 +89,17 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
     }
   };
 
-  if (status === "done") return <InquiryDone quote={quote} />;
+  if (status === "done") return <InquiryDone quote={quote} company={company} />;
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={clearError} className="flex flex-col gap-8">
       <a
-        href={TEL_HREF}
+        href={company.telHref}
         className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-gray-50 px-5 py-4 text-body-m text-gray-800 md:px-6"
       >
         <Icon name="call" className="text-brand-primary" />
         <span className="min-w-0 flex-1">급하신 경우 전화 주시면 가장 빠르게 안내해 드립니다.</span>
-        <span className="w-full pl-9 text-label-l text-brand-primary md:w-auto md:pl-0">{COMPANY.tel}</span>
+        <span className="w-full pl-9 text-label-l text-brand-primary md:w-auto md:pl-0">{company.mainTel}</span>
       </a>
 
       <ChoiceGroup id="type" label="문의 종류" required className="grid-cols-2">
@@ -134,21 +120,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
           maxLength={INQUIRY_MAX.name}
           placeholder="이름을 입력하세요"
         />
-        <Field
-          id="phone"
-          label="휴대폰 번호"
-          required
-          error={errors.phone}
-          type="tel"
-          autoComplete="tel"
-          maxLength={INQUIRY_MAX.phone}
-          inputMode="numeric"
-          placeholder="- 없이 숫자만 입력하세요"
-          onInput={({ currentTarget }) => {
-            const digits = toPhoneDigits(currentTarget.value);
-            if (digits !== currentTarget.value) currentTarget.value = digits;
-          }}
-        />
+        <PhoneField error={errors.phone} autoComplete="tel" />
         <Field
           id="email"
           label="이메일"
@@ -163,34 +135,9 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
       </div>
 
       <fieldset disabled={!quote} hidden={!quote} aria-label="견적 정보" className="flex min-w-0 flex-col gap-8">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Field
-            id="car"
-            label="차종 · 연식"
-            required
-            error={errors.car}
-            maxLength={INQUIRY_MAX.car}
-            placeholder="예: BENZ E-CLASS 2022"
-          />
-          <Field
-            id="plate"
-            label="차량번호"
-            required
-            error={errors.plate}
-            maxLength={INQUIRY_MAX.plate}
-            placeholder="예: 12가 3456"
-          />
-        </div>
-        <Field
-          id="vin"
-          label="차대번호"
-          hint="(선택)"
-          error={errors.vin}
-          autoCapitalize="characters"
-          autoComplete="off"
-          spellCheck={false}
-          placeholder="차대번호 17자리를 입력하세요"
-          helper={
+        <QuoteFields
+          errors={errors}
+          vinHelper={
             <div className="text-caption text-gray-600">
               <p>차대번호를 알려주시면 정확한 유리를 더 빠르게 확인할 수 있습니다.</p>
               <details className="group">
@@ -205,46 +152,6 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
             </div>
           }
         />
-        <ChoiceGroup
-          id="parts"
-          label="교환 부위"
-          hint="(복수 선택 가능)"
-          required
-          error={errors.parts}
-          className="grid-cols-2 md:grid-cols-4"
-        >
-          {GLASS_PARTS.map((part) => (
-            <Choice key={part} type="checkbox" name="parts" value={part}>
-              {part}
-            </Choice>
-          ))}
-        </ChoiceGroup>
-        <div className="flex flex-col gap-3">
-          <ChoiceGroup id="method" label="받는 방법" required error={errors.method} className="grid-cols-2">
-            {SERVICE_METHODS.map(({ value, label }) => (
-              <Choice
-                key={value}
-                type="radio"
-                name="method"
-                value={value}
-                checked={method === value}
-                onChange={() => setMethod(value)}
-              >
-                {label}
-              </Choice>
-            ))}
-          </ChoiceGroup>
-          <fieldset disabled={method !== "mobile"} hidden={method !== "mobile"} className="min-w-0">
-            <Field
-              id="region"
-              label="출장 지역"
-              required
-              error={errors.region}
-              maxLength={INQUIRY_MAX.region}
-              placeholder="예: 서울 강남구 (동까지 입력)"
-            />
-          </fieldset>
-        </div>
       </fieldset>
 
       <Field
@@ -291,7 +198,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
         <div ref={containerRef} className="empty:hidden" />
         <p role="alert" className="text-center text-body-s text-error empty:hidden">
           {status === "failed" &&
-            `문의를 접수하지 못했습니다. 잠시 후 다시 시도하시거나 ${COMPANY.tel}로 전화해 주세요.`}
+            `문의를 접수하지 못했습니다. 잠시 후 다시 시도하시거나 ${company.mainTel}로 전화해 주세요.`}
         </p>
         <Button type="submit" aria-disabled={status === "sending"} className="aria-disabled:opacity-60">
           {status === "sending" ? "접수하는 중" : "문의 접수하기"}
@@ -301,7 +208,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey }: InquiryFormProps)
   );
 }
 
-function InquiryDone({ quote }: { quote: boolean }) {
+function InquiryDone({ quote, company }: { quote: boolean; company: ContactInfo }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
 
@@ -319,12 +226,12 @@ function InquiryDone({ quote }: { quote: boolean }) {
       <div className="text-body-s text-gray-800">
         <p>
           급하신 경우{" "}
-          <a href={TEL_HREF} className="text-label-m text-brand-primary">
-            {COMPANY.tel}
+          <a href={company.telHref} className="text-label-m text-brand-primary">
+            {company.mainTel}
           </a>
           로 전화해 주세요.
         </p>
-        <p>{COMPANY.hours.join(" · ")}</p>
+        <p>{company.hours.join(" · ")}</p>
       </div>
       <Link href={ROUTES.home} className="text-label-m text-gray-900 underline underline-offset-4">
         홈으로

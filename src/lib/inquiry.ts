@@ -9,6 +9,15 @@ export const SERVICE_METHODS = [
   { value: "mobile", label: "출장 교환" },
 ] as const;
 
+/** 진행 상태 (관리자) */
+export const INQUIRY_STATUSES = [
+  { value: "received", label: "접수" },
+  { value: "quoted", label: "견적서 발송" },
+  { value: "reserved", label: "예약 확정" },
+  { value: "done", label: "시공 완료" },
+] as const;
+
+export type InquiryStatus = (typeof INQUIRY_STATUSES)[number]["value"];
 export type InquiryType = (typeof INQUIRY_TYPES)[number]["value"];
 
 /** 글자 수 제한 */
@@ -17,6 +26,27 @@ export const INQUIRY_MAX = { name: 50, phone: 20, email: 100, car: 100, plate: 2
 type TextField = keyof typeof INQUIRY_MAX;
 export type InquiryField = TextField | "parts" | "method" | "agree";
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
+
+/** 화면에 놓인 순서 */
+const FIELD_ORDER: InquiryField[] = [
+  "name",
+  "phone",
+  "email",
+  "car",
+  "plate",
+  "vin",
+  "parts",
+  "method",
+  "region",
+  "message",
+  "agree",
+];
+
+/** 첫 번째 오류가 있는 입력칸으로 이동합니다. */
+export function focusFirstError(form: HTMLFormElement | null, errors: InquiryErrors) {
+  const first = FIELD_ORDER.find((name) => errors[name]);
+  if (first) form?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+}
 
 export type InquiryValues = Record<TextField, string> & {
   type: InquiryType;
@@ -57,19 +87,23 @@ export function readInquiry(form: FormData): InquiryValues {
   };
 }
 
-export function validateInquiry(values: InquiryValues): InquiryErrors {
+/** byAdmin: 관리자가 직접 추가하는 문의. 이메일·차량번호는 선택이고 개인정보 동의를 받지 않습니다. */
+export function validateInquiry(values: InquiryValues, { byAdmin = false } = {}): InquiryErrors {
   const errors: InquiryErrors = {};
   const quote = values.type === "quote";
 
   if (!values.name) errors.name = "이름을 입력해 주세요.";
   if (!values.phone) errors.phone = "휴대폰 번호를 입력해 주세요.";
   else if (!/^(010-\d{4}|01[16789]-\d{3,4})-\d{4}$/.test(values.phone)) errors.phone = "휴대폰 번호를 확인해 주세요. 예: 01012345678";
-  if (!values.email) errors.email = "이메일을 입력해 주세요.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = "이메일 주소를 확인해 주세요. 예: example@email.com";
+  if (!values.email) {
+    if (!byAdmin) errors.email = "이메일을 입력해 주세요.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) {
+    errors.email = "이메일 주소를 확인해 주세요. 예: example@email.com";
+  }
 
   if (quote) {
     if (!values.car) errors.car = "차종과 연식을 입력해 주세요.";
-    if (!values.plate) errors.plate = "차량번호를 입력해 주세요.";
+    if (!values.plate && !byAdmin) errors.plate = "차량번호를 입력해 주세요.";
     // 차대번호에는 I·O·Q를 쓰지 않습니다.
     if (values.vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(values.vin)) {
       errors.vin = "차대번호는 영문(I·O·Q 제외)과 숫자 17자리입니다. 모르시면 비워 두셔도 됩니다.";
@@ -80,11 +114,24 @@ export function validateInquiry(values: InquiryValues): InquiryErrors {
   }
 
   if (!values.message) errors.message = "문의 내용을 입력해 주세요.";
-  if (!values.agree) errors.agree = "개인정보 수집·이용에 동의해 주세요.";
+  if (!values.agree && !byAdmin) errors.agree = "개인정보 수집·이용에 동의해 주세요.";
 
   for (const key of Object.keys(INQUIRY_MAX) as TextField[]) {
     const checked = quote || !["car", "plate", "vin", "region"].includes(key);
     if (checked && !errors[key] && values[key].length > INQUIRY_MAX[key]) errors[key] = `${INQUIRY_MAX[key]}자까지 입력할 수 있습니다.`;
   }
   return errors;
+}
+
+/** 저장할 견적 정보 [car, plate, vin, parts, method, region]. 일반 문의는 견적 정보를, 내방은 출장 지역을 비웁니다. */
+export function quoteColumns(values: InquiryValues) {
+  if (values.type !== "quote") return [null, null, null, null, null, null];
+  return [
+    values.car,
+    values.plate || null,
+    values.vin || null,
+    JSON.stringify(values.parts),
+    values.method,
+    values.method === "mobile" ? values.region : null,
+  ];
 }

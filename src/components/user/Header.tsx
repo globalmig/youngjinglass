@@ -17,7 +17,7 @@ import { useEffect, useState, type CSSProperties, type MouseEvent } from "react"
 import { Button } from "@/components/common/Button";
 import { Logo } from "@/components/common/Logo";
 import { MAIN_MENU, ROUTES } from "@/constants/routes";
-import { COMPANY, SITE_NAME, TEL_HREF } from "@/constants/site";
+import { SITE_NAME } from "@/constants/site";
 import { cn } from "@/lib/cn";
 
 /** 상단 비주얼(SubVisual)이 있어 헤더가 겹치는 구역 */
@@ -41,7 +41,7 @@ function useScrolled(threshold: number) {
   return scrolled;
 }
 
-export function Header() {
+export function Header({ tel, telHref }: { tel: string; telHref: string }) {
   const pathname = usePathname();
   const overlay = pathname === ROUTES.home || OVERLAY_SECTIONS.some((section) => pathname.startsWith(section));
   const scrolled = useScrolled(SCROLL_THRESHOLD);
@@ -172,8 +172,8 @@ export function Header() {
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-[clamp(1rem,1.67vw,1.5rem)]">
-        <a href={TEL_HREF} className="hidden text-label-m opacity-90 lg:block">
-          {COMPANY.tel}
+        <a href={telHref} className="hidden text-label-m opacity-90 lg:block">
+          {tel}
         </a>
         <Button variant={dark ? "outline-light" : "outline-dark"} size="s" href={ROUTES.support.inquiry}>
           견적·예약 문의

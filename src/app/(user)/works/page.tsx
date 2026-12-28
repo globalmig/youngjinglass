@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/common/Button";
 import { Breadcrumb } from "@/components/user/Breadcrumb";
 import { ContactSection } from "@/components/user/ContactSection";
-import { Pagination } from "@/components/user/Pagination";
+import { Pagination } from "@/components/common/Pagination";
 import { WorkCard } from "@/components/user/WorkCard";
 import { WorkFilterForm } from "@/components/user/works/WorkFilterForm";
 import { ROUTES } from "@/constants/routes";

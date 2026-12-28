@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/common/Button";
+import { WorkNoticeBox } from "@/components/common/WorkNoticeBox";
 import { Breadcrumb } from "@/components/user/Breadcrumb";
 import { ContactSection } from "@/components/user/ContactSection";
 import { RichText } from "@/components/user/RichText";
@@ -54,12 +55,7 @@ export default async function WorkDetailPage({ params, searchParams }: Props) {
           <div className="flex flex-col gap-12 lg:gap-16">
             <RichText doc={work.body} imageAlt={`${work.title} 작업 사진`} />
 
-            {notice && (
-              <section className="flex flex-col gap-3 rounded-2xl bg-gray-50 p-6 lg:p-10">
-                <h3 className="text-label-l text-gray-900">{notice.title}</h3>
-                <p className="text-body-m whitespace-pre-line text-gray-600">{notice.body}</p>
-              </section>
-            )}
+            {notice && <WorkNoticeBox {...notice} />}
 
             <div className="flex flex-col items-center gap-10">
               <AdjacentWorks next={next} prev={prev} filter={filter} />

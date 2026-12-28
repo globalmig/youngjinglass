@@ -4,8 +4,8 @@
  */
 import Image from "next/image";
 import { SectionTitle } from "@/components/user/SectionTitle";
-import { COMPANY } from "@/constants/site";
 import { MotionScope, Parallax, Reveal, RevealItem } from "@/lib/motion";
+import { getCompany } from "@/lib/site";
 
 const MESSAGE = [
   "영진안전유리는 1990년 영진무역으로 출발해 30년 넘게 수입자동차 유리 한 분야만을 걸어왔습니다. 수많은 시행착오와 연구로 쌓은 기술은 공식 서비스센터와 PDI 센터가 믿고 맡기는 기준이 되었습니다.",
@@ -13,7 +13,8 @@ const MESSAGE = [
   "업계 최초로 손실 배상보험에 가입해 작업 후에도 고객과 거래처가 안심할 수 있도록 하고 있습니다. 앞으로도 수입자동차 유리 외길을 걸어온 자부심으로 실망시키지 않는 파트너가 되겠습니다.",
 ];
 
-export function OverviewSection() {
+export async function OverviewSection() {
+  const { ceo } = await getCompany();
   return (
     <section>
       <MotionScope as="div" className="px-gutter py-section">
@@ -27,7 +28,7 @@ export function OverviewSection() {
             ))}
             <p className="flex items-center gap-6">
               <span className="text-caption text-gray-400">㈜영진안전유리 대표이사</span>
-              <span className="text-title-1 text-gray-900">{COMPANY.ceo.split("").join(" ")}</span>
+              <span className="text-title-1 text-gray-900">{ceo.split("").join(" ")}</span>
             </p>
           </RevealItem>
         </Reveal>

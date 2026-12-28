@@ -1,12 +1,13 @@
 "use server";
 
 /**
- * 문의 접수: 입력 검사 → Turnstile 검증 → D1 저장
+ * 문의 접수: 입력 검사 → Turnstile 검증 → D1 저장 → 담당자 이메일 알림(설정한 경우, lib/notify.ts)
  * Turnstile 키(TURNSTILE_SITE_KEY·TURNSTILE_SECRET_KEY)가 없으면 접수하지 않습니다.
- * TODO: 담당자 이메일 알림 (고객사 확인 후)
  */
+import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { readInquiry, validateInquiry, type InquiryErrors } from "@/lib/inquiry";
+import { quoteColumns, readInquiry, validateInquiry, type InquiryErrors } from "@/lib/inquiry";
+import { notifyInquiry } from "@/lib/notify";
 
 export type InquiryResult = { ok: true } | { ok: false; reason: "invalid"; errors: InquiryErrors } | { ok: false; reason: "failed" };
 
@@ -26,31 +27,19 @@ export async function submitInquiry(form: FormData): Promise<InquiryResult> {
   if (Object.keys(errors).length > 0) return { ok: false, reason: "invalid", errors };
 
   try {
-    const { env } = await getCloudflareContext({ async: true });
+    const { env, ctx } = await getCloudflareContext({ async: true });
     if (!(await verifyTurnstile(form.get("turnstileToken"), env.TURNSTILE_SECRET_KEY))) {
       return { ok: false, reason: "failed" };
     }
 
-    // 일반 문의에는 견적 정보를, 내방에는 출장 지역을 저장하지 않습니다.
-    const quote = values.type === "quote";
-    await env.DB.prepare(
+    const id = await env.DB.prepare(
       `INSERT INTO inquiries (type, name, phone, email, car, plate, vin, parts, method, region, message, agreed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) RETURNING id`,
     )
-      .bind(
-        values.type,
-        values.name,
-        values.phone,
-        values.email,
-        quote ? values.car : null,
-        quote ? values.plate : null,
-        (quote && values.vin) || null,
-        quote ? JSON.stringify(values.parts) : null,
-        quote ? values.method : null,
-        quote && values.method === "mobile" ? values.region : null,
-        values.message,
-      )
-      .run();
+      .bind(values.type, values.name, values.phone, values.email, ...quoteColumns(values), values.message)
+      .first<number>("id");
+    // 접수 화면이 메일 발송을 기다리지 않게 합니다.
+    if (id) ctx.waitUntil(notifyInquiry(id, values, (await headers()).get("host")));
     return { ok: true };
   } catch (error) {
     // 개인정보가 로그에 남지 않도록 오류 이름만 기록합니다.

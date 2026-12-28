@@ -41,6 +41,12 @@
 		// 	"bucket_name": "youngjinglass-opennext-cache"
 		// }
 	],
+	// 새 문의 이메일 알림 (src/lib/notify.ts). 켜는 순서:
+	// 1) 보내는 도메인을 고객사 Cloudflare 계정에서 Email Sending에 등록 (Cloudflare DNS를 써야 함)
+	// 2) 받을 이메일을 계정의 Destination address로 인증 (인증한 주소로만 보내면 무료 플랜으로 가능)
+	// 3) 아래 주석을 풀고 MAIL_FROM을 등록한 도메인의 주소로 바꾼 뒤 배포
+	// "send_email": [{ "name": "EMAIL" }],
+	// "vars": { "MAIL_FROM": "noreply@등록한-도메인" },
 	"images": {
 		// next/image 최적화
 		// https://opennext.js.org/cloudflare/howtos/image

@@ -6,7 +6,7 @@
  *   <Button variant="outline-light" icon={null} leadingIcon="call" href={TEL_HREF}>전화 문의</Button>
  *   <Button type="submit" icon={null}>보내기</Button>                              href 없으면 <button>
  *
- * variant: primary(브랜드 채움) · outline-light(어두운 배경, 흰 테두리) · outline-dark(밝은 배경) · white(브랜드 배경)
+ * variant: primary(브랜드 채움) · outline-light(어두운 배경, 흰 테두리) · outline-dark(밝은 배경) · white(브랜드 배경) · dark(검정 채움, 관리자)
  * size: l(48px, Label/M, 아이콘 20) · s(45px, Label/S, 아이콘 16)
  * 테두리는 inset-ring으로 그려 Figma처럼 높이에 포함되지 않습니다.
  * href가 내부 주소면 next/link, http·tel·mailto면 <a>(외부 링크는 새 창), 없으면 <button>입니다.
@@ -16,7 +16,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/common/Icon";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "outline-light" | "outline-dark" | "white";
+export type ButtonVariant = "primary" | "outline-light" | "outline-dark" | "white" | "dark";
 export type ButtonSize = "l" | "s";
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
@@ -24,6 +24,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   "outline-light": "inset-ring inset-ring-white text-white hover:bg-white hover:text-gray-900",
   "outline-dark": "inset-ring inset-ring-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white",
   white: "bg-white text-brand-primary hover:bg-brand-primary-50",
+  dark: "bg-gray-900 text-white hover:bg-gray-800",
 };
 
 const SIZE_CLASS: Record<ButtonSize, string> = {

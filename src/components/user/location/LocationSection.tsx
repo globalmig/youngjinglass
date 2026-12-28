@@ -4,10 +4,12 @@
  */
 import { Button } from "@/components/common/Button";
 import { SectionTitle } from "@/components/user/SectionTitle";
-import { COMPANY, MAP_EMBED_URL, MAP_LINKS, SITE_NAME } from "@/constants/site";
+import { SITE_NAME } from "@/constants/site";
 import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
+import { getCompany } from "@/lib/site";
 
-export function LocationSection() {
+export async function LocationSection() {
+  const { map, roadAddress, jibunAddress } = await getCompany();
   return (
     <MotionScope className="px-gutter py-section">
       <Reveal preset="group" order={1} className="flex flex-col gap-10 lg:gap-16">
@@ -21,7 +23,7 @@ export function LocationSection() {
 
         <RevealItem className="flex flex-col gap-6">
           <iframe
-            src={MAP_EMBED_URL}
+            src={map.embed}
             title={`${SITE_NAME} 위치 지도`}
             loading="lazy"
             allowFullScreen
@@ -30,17 +32,19 @@ export function LocationSection() {
           />
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
             <address className="flex flex-col gap-1 not-italic">
-              <p className="text-title-1 text-gray-900">{COMPANY.roadAddress}</p>
-              <p className="text-body-s text-gray-600">
-                <span className="mr-2">지번</span>
-                {COMPANY.jibunAddress}
-              </p>
+              <p className="text-title-1 text-gray-900">{roadAddress}</p>
+              {jibunAddress && (
+                <p className="text-body-s text-gray-600">
+                  <span className="mr-2">지번</span>
+                  {jibunAddress}
+                </p>
+              )}
             </address>
             <div className="flex flex-wrap gap-3 lg:shrink-0 lg:gap-4">
-              <Button variant="outline-dark" size="s" icon="north_east" href={MAP_LINKS.kakao}>
+              <Button variant="outline-dark" size="s" icon="north_east" href={map.kakao}>
                 카카오맵에서 보기
               </Button>
-              <Button variant="outline-dark" size="s" icon="north_east" href={MAP_LINKS.naver}>
+              <Button variant="outline-dark" size="s" icon="north_east" href={map.naver}>
                 네이버 지도에서 보기
               </Button>
             </div>

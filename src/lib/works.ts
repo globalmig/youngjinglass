@@ -51,7 +51,8 @@ export function workHref({ brand, q, page }: WorkFilter, id?: number) {
   return `${ROUTES.works}${id === undefined ? "" : `/${id}`}${query && `?${query}`}`;
 }
 
-function whereOf({ brand, q }: WorkFilter) {
+/** 브랜드·검색어 조건 (관리자 목록도 함께 씁니다) */
+export function whereOf({ brand, q }: WorkFilter) {
   const conditions: string[] = [];
   const binds: (string | number)[] = [];
   if (brand === OTHER_BRAND.value) {
@@ -69,7 +70,7 @@ function whereOf({ brand, q }: WorkFilter) {
   return { conditions, binds };
 }
 
-const toWhere = (conditions: string[]) => (conditions.length ? `WHERE ${conditions.join(" AND ")}` : "");
+export const toWhere = (conditions: string[]) => (conditions.length ? `WHERE ${conditions.join(" AND ")}` : "");
 
 export async function getWorks(filter: WorkFilter) {
   const db = await getDb();

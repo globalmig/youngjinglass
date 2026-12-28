@@ -8,7 +8,7 @@ export interface RichTextNode {
   type: string;
   text?: string;
   marks?: RichTextMark[];
-  attrs?: { src?: string; alt?: string | null; width?: number | null; height?: number | null };
+  attrs?: { src?: string; alt?: string | null; width?: number | null; height?: number | null; level?: number };
   content?: RichTextNode[];
 }
 

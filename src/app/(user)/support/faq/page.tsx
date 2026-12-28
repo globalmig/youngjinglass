@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   description: "차대번호 확인 방법, 정품 유리, 교환 후 운행, 출장 교환 지역 등 수입차 유리 교환 전에 자주 묻는 질문과 답변입니다.",
 };
 
-// 질문은 관리자에서 바꾸므로 요청할 때마다 D1에서 읽습니다.
-export const dynamic = "force-dynamic";
-
 // 자주 묻는 질문 (Figma 페이지별 디자인 > desktop-faq 247:1443)
 export default async function FaqPage() {
   const faqs = await getFaqs();

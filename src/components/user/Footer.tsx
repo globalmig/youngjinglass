@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/common/Logo";
 import { MAIN_MENU, ROUTES } from "@/constants/routes";
-import { COMPANY, SNS } from "@/constants/site";
+import { COMPANY_NAME_EN } from "@/constants/site";
+import { getCompany } from "@/lib/site";
 
 const POLICY_LINKS = [
   { label: "개인정보처리방침", href: ROUTES.privacy, strong: true },
@@ -20,7 +21,8 @@ const Divider = () => (
   </span>
 );
 
-export function Footer() {
+export async function Footer() {
+  const company = await getCompany();
   return (
     <footer className="flex flex-col gap-10 bg-gray-950 px-gutter pt-16 pb-12 lg:gap-12 lg:pt-24 lg:pb-16">
       <div className="flex flex-col gap-8 border-b border-gray-800 pb-10 lg:flex-row lg:items-center lg:justify-between lg:pb-12">
@@ -43,31 +45,35 @@ export function Footer() {
       <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-end lg:justify-between">
         <address className="flex flex-col gap-2 text-caption text-gray-400 not-italic">
           <p>
-            <span className="block md:inline">{COMPANY.name}</span>
+            <span className="block md:inline">{company.name}</span>
             <Divider />
-            <span className="block md:inline">대표이사 {COMPANY.ceo}</span>
+            <span className="block md:inline">대표이사 {company.ceo}</span>
             <Divider />
-            <span className="block md:inline">사업자등록번호 {COMPANY.businessNumber}</span>
+            <span className="block md:inline">사업자등록번호 {company.businessNumber}</span>
           </p>
           <p>
-            <span className="block lg:inline">{COMPANY.address}</span>
+            <span className="block lg:inline">{company.jibunAddress || company.roadAddress}</span>
             <span aria-hidden className="mx-2 hidden lg:inline">
               |
             </span>
-            <span className="block whitespace-nowrap md:inline">T. {COMPANY.telDisplay}</span>
+            <span className="block whitespace-nowrap md:inline">T. {company.tel}</span>
             <Divider />
-            <span className="block whitespace-nowrap md:inline">F. {COMPANY.fax}</span>
-            <Divider />
+            {company.fax && (
+              <>
+                <span className="block whitespace-nowrap md:inline">F. {company.fax}</span>
+                <Divider />
+              </>
+            )}
             <span className="block whitespace-nowrap md:inline">
-              E. <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              E. <a href={`mailto:${company.email}`}>{company.email}</a>
             </span>
           </p>
-          <p className="opacity-70">© 2026 {COMPANY.nameEn} All rights reserved.</p>
+          <p className="opacity-70">© 2026 {COMPANY_NAME_EN} All rights reserved.</p>
         </address>
 
         <div className="flex flex-col gap-4 lg:items-end">
           <ul className="flex gap-3">
-            {Object.values(SNS).map((sns) => (
+            {company.sns.map((sns) => (
               <li key={sns.href}>
                 <a
                   href={sns.href}

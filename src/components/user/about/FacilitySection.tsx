@@ -1,22 +1,17 @@
 /**
- * 회사소개 Facility — Figma 'Facility' (제목 / 시설 사진 6장, 모바일 1열 · md 2열 · lg 3열)
+ * 회사소개 Facility — Figma 'Facility' (제목 / 시설 사진, 모바일 1열 · md 2열 · lg 3열)
  * 애니메이션(Figma 주석): 제목 묶음 single order 1 / 사진 group order 2
- * 지금은 고정 데이터입니다. 관리자 '회사 정보 > 시설 사진'을 만들면 등록된 사진을 불러오도록 바꿉니다.
+ * 사진과 이름은 관리자 '회사 정보 > 시설 사진'에서 바꿉니다. 사진이 없으면 구역을 숨깁니다.
  */
-import Image from "next/image";
+import { MediaImage } from "@/components/common/MediaImage";
 import { SectionTitle } from "@/components/user/SectionTitle";
 import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
+import { getSitePhotos } from "@/lib/site";
 
-const FACILITIES = [
-  { image: "/images/about/facility-exterior.webp", name: "사옥 외경" },
-  { image: "/images/about/facility-office.webp", name: "사무실" },
-  { image: "/images/about/facility-lounge.webp", name: "고객 대기실" },
-  { image: "/images/about/facility-seoul-warehouse.webp", name: "서울 본사 창고" },
-  { image: "/images/about/facility-icheon-warehouse.webp", name: "이천 물류창고" },
-  { image: "/images/about/facility-vehicles.webp", name: "작업 차량" },
-];
+export async function FacilitySection() {
+  const facilities = await getSitePhotos("facility");
+  if (facilities.length === 0) return null;
 
-export function FacilitySection() {
   return (
     <MotionScope className="flex flex-col gap-10 bg-white px-gutter py-section lg:gap-16">
       <Reveal order={1}>
@@ -27,12 +22,12 @@ export function FacilitySection() {
         />
       </Reveal>
       <Reveal preset="group" order={2} as="ul" className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
-        {FACILITIES.map((facility) => (
-          <RevealItem as="li" key={facility.name}>
+        {facilities.map((facility) => (
+          <RevealItem as="li" key={facility.src}>
             <figure className="flex flex-col gap-3 lg:gap-4">
               <div className="relative aspect-[464/310] overflow-hidden rounded-2xl bg-gray-200">
-                <Image
-                  src={facility.image}
+                <MediaImage
+                  src={facility.src}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 464px, (min-width: 768px) 50vw, 100vw"
