@@ -39,9 +39,9 @@ export function ServiceAreaSection() {
               출장 작업 시 유의 사항
             </h3>
             <p className="text-body-m text-gray-600">
-              유리 부착 시 교환 작업자를 약 1분만 도와주시면 됩니다.
+              유리를 교환할 수 있는 충분한 공간이 필요합니다.
               <br />
-              유리를 교환할 만한 적당한 장소가 필요합니다.
+              너무 좁지 않은 지하주차장과 같은 곳이라면 작업이 가능합니다.
             </p>
           </div>
         </RevealItem>

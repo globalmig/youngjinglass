@@ -16,7 +16,11 @@ import { getDb } from "@/lib/db";
 export const COMPANY_KEY = "company";
 export const HERO_COPY_KEY = "hero_copy";
 export const NOTIFY_KEY = "notify_emails";
-export const PHOTO_KEYS: Record<PhotoKind, string> = { hero: "hero_photos", facility: "facility_photos" };
+export const PHOTO_KEYS: Record<PhotoKind, string> = {
+  hero: "hero_photos",
+  work: "work_photos",
+  facility: "facility_photos",
+};
 
 /** 한 요청 안에서는 한 번만 조회합니다. */
 const readSettings = cache(async () => {

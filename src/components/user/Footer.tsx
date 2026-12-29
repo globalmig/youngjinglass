@@ -1,12 +1,13 @@
 /**
  * 공통 푸터 — Figma 'Footer' (로고·메뉴 / 회사 정보 / SNS·정책 링크)
- * SNS 아이콘은 Figma의 단순화한 임시 SVG(public/icons)입니다. 공식 에셋을 받으면 같은 파일명으로 교체합니다.
+ * SNS 버튼은 각 서비스의 브랜드 색과 로고(public/icons)를 씁니다. 색은 constants/site.ts의 SNS에서 바꿉니다.
  */
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/common/Logo";
 import { MAIN_MENU, ROUTES } from "@/constants/routes";
 import { COMPANY_NAME_EN } from "@/constants/site";
+import { cn } from "@/lib/cn";
 import { getCompany } from "@/lib/site";
 
 const POLICY_LINKS = [
@@ -80,7 +81,10 @@ export async function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${sns.label} (새 창)`}
-                  className="flex size-10 items-center justify-center rounded-full bg-gray-800 transition-colors hover:bg-brand-primary"
+                  className={cn(
+                    "flex size-14 items-center justify-center overflow-hidden rounded-full transition-opacity hover:opacity-80",
+                    sns.color,
+                  )}
                 >
                   <Image src={sns.icon} alt="" width={sns.size} height={sns.size} unoptimized />
                 </a>

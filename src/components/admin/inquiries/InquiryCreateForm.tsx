@@ -2,7 +2,7 @@
 
 /**
  * 문의 추가 — Figma admin-inquiries-form. 내방·유선으로 받은 문의를 관리자가 직접 기록합니다.
- * 입력칸은 홈페이지 문의 양식과 같고 개인정보 동의가 없습니다. 이메일·차량번호는 선택입니다.
+ * 입력칸은 홈페이지 문의 양식과 같고 개인정보 동의가 없습니다. 차대번호는 선택입니다.
  */
 import { useState, useTransition, type FormEvent } from "react";
 import { unstable_rethrow } from "next/navigation";
@@ -96,21 +96,12 @@ export function InquiryCreateForm({ backHref, query }: { backHref: string; query
                 <Field
                   id="name"
                   label="이름"
-                  required
+                  hint="(선택)"
                   error={errors.name}
                   maxLength={INQUIRY_MAX.name}
                   placeholder="이름을 입력하세요"
                 />
                 <PhoneField error={errors.phone} autoComplete="off" />
-                <Field
-                  id="email"
-                  label="이메일"
-                  hint="(선택)"
-                  error={errors.email}
-                  type="email"
-                  maxLength={INQUIRY_MAX.email}
-                  placeholder="example@email.com"
-                />
               </div>
             </div>
           </section>
@@ -118,14 +109,14 @@ export function InquiryCreateForm({ backHref, query }: { backHref: string; query
           <fieldset disabled={!quote} hidden={!quote} className="min-w-0">
             <legend className="mb-5 text-title-2">견적 정보</legend>
             <div className="flex flex-col gap-8">
-              <QuoteFields errors={errors} plateOptional />
+              <QuoteFields errors={errors} vinOptional />
             </div>
           </fieldset>
 
           <Field
             id="message"
             label="문의 내용"
-            required
+            hint="(선택)"
             multiline
             error={errors.message}
             maxLength={INQUIRY_MAX.message}

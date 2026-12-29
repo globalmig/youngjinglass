@@ -1,5 +1,6 @@
 /** 세로 문의 버튼 3개 (밝은 배경) — 간편문의·카카오채널·전화. 작업 사례 상세와 FAQ의 왼쪽 안내에서 씁니다. */
 import { Button } from "@/components/common/Button";
+import { KakaoIcon } from "@/components/common/KakaoIcon";
 import { ROUTES } from "@/constants/routes";
 import { getCompany } from "@/lib/site";
 
@@ -14,9 +15,7 @@ export async function ContactButtons() {
         <Button
           variant="outline-dark"
           icon={null}
-          leadingIcon={
-            <span aria-hidden className="size-5 bg-current mask-[url(/icons/kakao-channel.svg)] mask-contain mask-no-repeat" />
-          }
+          leadingIcon={<KakaoIcon />}
           href={kakao}
         >
           카카오채널

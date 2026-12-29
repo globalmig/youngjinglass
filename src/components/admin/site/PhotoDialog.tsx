@@ -14,8 +14,8 @@ import { uploadPhoto } from "@/lib/admin/uploadPhoto";
 import { focusByName } from "@/lib/focusByName";
 
 /** 이보다 좁은 사진은 큰 화면에서 흐려 보일 수 있다고 안내합니다. */
-const MIN_WIDTH: Record<PhotoKind, number> = { hero: 1920, facility: 800 };
-const UPLOAD_WIDTH: Record<PhotoKind, number> = { hero: 2560, facility: 1600 };
+const MIN_WIDTH: Record<PhotoKind, number> = { hero: 1920, work: 1200, facility: 800 };
+const UPLOAD_WIDTH: Record<PhotoKind, number> = { hero: 2560, work: 1600, facility: 1600 };
 
 interface PhotoDialogProps {
   kind: PhotoKind;

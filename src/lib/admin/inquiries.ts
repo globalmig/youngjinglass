@@ -149,9 +149,9 @@ export async function getInquiries(filter: InquiryFilter) {
     id: item.id,
     href: inquiriesHref({ ...filter, page }, item.id),
     type: typeLabel(item),
-    name: item.name,
+    name: item.name || "-",
     phone: maskPhone(item.phone),
-    car: item.car ?? "-",
+    car: item.car || "-",
     parts: partsLabel(item.parts),
     method: methodLabel(item),
     reserved: item.reservedAt ? formatLocal(item.reservedAt) : "-",
@@ -176,10 +176,10 @@ export async function getInquiry(id: number) {
   const db = await getDb();
   const [inquiry, logs] = await Promise.all([
     db
-      .prepare(`SELECT ${COLUMNS}, email, plate, vin, message, agreed_at AS agreedAt FROM inquiries WHERE id = ?`)
+      .prepare(`SELECT ${COLUMNS}, plate, vin, message, agreed_at AS agreedAt FROM inquiries WHERE id = ?`)
       .bind(id)
       .first<
-        InquiryRow & { email: string; plate: string | null; vin: string | null; message: string; agreedAt: string | null }
+        InquiryRow & { plate: string | null; vin: string | null; message: string; agreedAt: string | null }
       >(),
     db
       .prepare(

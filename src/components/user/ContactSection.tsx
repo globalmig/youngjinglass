@@ -5,14 +5,10 @@
  */
 import { Button } from "@/components/common/Button";
 import { Icon, type IconName } from "@/components/common/Icon";
+import { KakaoIcon } from "@/components/common/KakaoIcon";
 import { ROUTES } from "@/constants/routes";
 import { MotionScope, Reveal } from "@/lib/motion";
 import { getCompany } from "@/lib/site";
-
-/** 카카오톡 로고. 버튼 글자색(호버 포함)을 따르도록 SVG를 마스크로 씁니다. */
-const KakaoIcon = () => (
-  <span aria-hidden className="size-5 shrink-0 bg-current mask-[url(/icons/kakao-channel.svg)] mask-contain mask-no-repeat" />
-);
 
 export async function ContactSection() {
   const { hours, roadAddress, tel, telHref, kakao } = await getCompany();

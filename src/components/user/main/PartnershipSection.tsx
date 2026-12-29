@@ -39,10 +39,8 @@ export function PartnershipSection() {
             <div className="flex flex-col gap-4 lg:gap-5">
               <h3 className="text-heading-3 text-gray-900">공식 서비스센터 전담 파트너십</h3>
               <p className="text-body-m text-gray-600">
-                BENZ · BMW · AUDI · VW · VOLVO · FORD · JEEP · NISSAN · GM
-                <br />
-                글로벌 브랜드 공식 서비스센터의 유리 작업을 전담하며, 제조사의 엄격한 기술 규격을 충족하는 시공을
-                이어오고 있습니다.
+                수입자동차 공식 서비스센터의 유리 작업을 전담하며, 제조사의 엄격한 기술 규격을 충족하는 시공을 이어오고
+                있습니다.
               </p>
             </div>
             <ul aria-label="작업 범위" className="flex flex-wrap gap-2">

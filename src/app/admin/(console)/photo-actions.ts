@@ -1,6 +1,6 @@
 "use server";
 
-/** 메인 배너·시설 사진 저장. 바꾸면 홈페이지에 바로 반영됩니다. 사진은 주소(src)로 구분합니다. */
+/** 메인 배너·작업 현장·시설 사진 저장. 바꾸면 홈페이지에 바로 반영됩니다. 사진은 주소(src)로 구분합니다. */
 import { refresh } from "next/cache";
 import { DEFAULT_PHOTOS, type PhotoKind, type SitePhoto } from "@/constants/site";
 import { removeUnusedPhotos } from "@/lib/admin/media";
@@ -10,7 +10,7 @@ import { PHOTO_COUNT, PHOTO_NAME_MAX, type PhotoErrors } from "@/lib/admin/site-
 import { checkText, collect, toText } from "@/lib/admin/validate";
 import { getSitePhotos, PHOTO_KEYS, writeSetting } from "@/lib/site";
 
-const ACCESS = { hero: "main", facility: "company" } as const;
+const ACCESS = { hero: "main", work: "main", facility: "company" } as const;
 
 async function readPhotos(kind: PhotoKind) {
   if (!Object.hasOwn(DEFAULT_PHOTOS, kind)) throw new Error("kind");

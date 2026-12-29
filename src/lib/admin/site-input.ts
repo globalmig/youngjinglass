@@ -4,9 +4,10 @@ import type { CompanyInfo, HeroCopy, PhotoKind } from "@/constants/site";
 export const COMPANY_MAX = 200;
 export const PHOTO_NAME_MAX = 30;
 export const HERO_COPY_MAX: Record<keyof HeroCopy, number> = { eyebrow: 50, title: 60, description: 200 };
-/** 사진 장수. 시설 사진이 0장이면 회사소개에서 구역을 숨깁니다. */
+/** 사진 장수. 시설 사진이 0장이면 회사소개에서 구역을 숨깁니다. 작업 현장 사진은 가운데와 양옆을 채우도록 3장부터입니다. */
 export const PHOTO_COUNT: Record<PhotoKind, { min: number; max: number }> = {
   hero: { min: 1, max: 5 },
+  work: { min: 3, max: 10 },
   facility: { min: 0, max: 30 },
 };
 

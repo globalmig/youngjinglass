@@ -31,7 +31,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
   if (!inquiry) notFound();
 
   const filter = parseInquiryFilter(await searchParams);
-  const { agreedAt, email, events } = inquiry;
+  const { agreedAt, events } = inquiry;
   // 홈페이지로 접수된 문의(개인정보 동의 있음)는 접수 시각을 첫 이력으로 보여 줍니다.
   const history = agreedAt
     ? [...events, { id: 0, author: "", body: "홈페이지 문의 접수", createdAt: inquiry.createdAt }]
@@ -40,7 +40,7 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
   return (
     <>
       <PageHeader
-        title={[inquiry.name, inquiry.car].filter(Boolean).join(" · ")}
+        title={[inquiry.name, inquiry.car].filter(Boolean).join(" · ") || "문의 상세"}
         path="문의 · 예약 관리 / 문의 상세"
         badge={<StatusBadge status={inquiry.status} />}
         description={`접수번호 #${inquiry.id} · ${toKoreanDateTime(inquiry.createdAt)} 접수`}
@@ -50,15 +50,6 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
               목록으로
             </Button>
             <DeleteButton id={inquiry.id} query={inquiryQuery(filter)} />
-            {email ? (
-              <Button icon={null} href={`mailto:${encodeURIComponent(email).replace("%40", "@")}`}>
-                이메일 보내기
-              </Button>
-            ) : (
-              <Button icon={null} disabled className="disabled:pointer-events-none disabled:opacity-40">
-                이메일 보내기
-              </Button>
-            )}
           </>
         }
       />
@@ -69,9 +60,8 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
             title="고객 정보"
             items={[
               ["문의 종류", typeLabel(inquiry)],
-              ["이름", inquiry.name],
+              ["이름", inquiry.name || EMPTY],
               ["휴대폰 번호", inquiry.phone],
-              ["이메일", email || EMPTY],
               ...(agreedAt ? [["개인정보 동의", `동의 (${toKoreanDateTime(agreedAt)})`] as const] : []),
             ]}
           />
@@ -92,7 +82,9 @@ export default async function InquiryDetailPage({ params, searchParams }: PagePr
             <h3 id="message-title" className="text-title-2">
               문의 내용
             </h3>
-            <p className="rounded-lg bg-gray-50 p-5 text-body-m break-words whitespace-pre-wrap md:p-6">{inquiry.message}</p>
+            <p className="rounded-lg bg-gray-50 p-5 text-body-m break-words whitespace-pre-wrap md:p-6">
+              {inquiry.message || EMPTY}
+            </p>
           </section>
         </div>
 

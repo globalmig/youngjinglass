@@ -66,12 +66,12 @@ export function HeroSection({ slides, copy }: { slides: string[]; copy: HeroCopy
           <RevealItem as="p" className="text-body-l text-white/80 md:whitespace-pre-line">
             {copy.description}
           </RevealItem>
-          <RevealItem className="flex flex-wrap gap-3 pt-2 lg:pt-4">
+          {/* <RevealItem className="flex flex-wrap gap-3 pt-2 lg:pt-4">
             <Button href={ROUTES.support.inquiry}>견적·예약 문의</Button>
             <Button variant="outline-light" href={ROUTES.support.inquiry}>
               기업 제휴 문의
             </Button>
-          </RevealItem>
+          </RevealItem> */}
         </Reveal>
       </div>
 

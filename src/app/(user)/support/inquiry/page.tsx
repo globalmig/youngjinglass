@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { Button } from "@/components/common/Button";
+import { KakaoIcon } from "@/components/common/KakaoIcon";
 import { ContactInfoList } from "@/components/user/ContactInfoList";
 import { InquiryForm } from "@/components/user/inquiry/InquiryForm";
 import { SupportTitle } from "@/components/user/SupportTitle";
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 export default async function InquiryPage({ searchParams }: PageProps<"/support/inquiry">) {
   const { type } = await searchParams;
   const { env } = await getCloudflareContext({ async: true });
-  const { mainTel, telHref, hours } = await getCompany();
+  const { mainTel, telHref, hours, kakao } = await getCompany();
 
   return (
     <main id="main">
@@ -34,7 +36,20 @@ export default async function InquiryPage({ searchParams }: PageProps<"/support/
               남겨 주신 내용을 확인한 뒤, 담당자가 운영 시간 안에 직접 연락드립니다.
             </p>
           </div>
-          <ContactInfoList />
+          <div className="flex flex-col gap-8">
+            <ContactInfoList />
+            {kakao && (
+              <Button
+                variant="outline-dark"
+                icon={null}
+                leadingIcon={<KakaoIcon />}
+                href={kakao}
+                className="w-full md:w-fit lg:w-full"
+              >
+                카카오채널로 문의하기
+              </Button>
+            )}
+          </div>
         </section>
         <div className="lg:w-grid-8">
           <InquiryForm

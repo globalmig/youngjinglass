@@ -83,17 +83,17 @@ export async function createInquiry(form: FormData, query: string): Promise<{ er
   const db = await getDb();
   const added = status === "received" ? "문의 추가" : `문의 추가 · ${statusText(status, reservedAt)}`;
   // batch는 한 번에 처리되므로 last_insert_rowid()는 방금 추가한 문의 번호입니다.
+  // email: 더 이상 받지 않지만 열이 NOT NULL이라 빈 값을 넣습니다.
   const [inserted] = await db.batch<{ id: number }>([
     db
       .prepare(
         `INSERT INTO inquiries (type, name, phone, email, car, plate, vin, parts, method, region, message, status, reserved_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+         VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
       )
       .bind(
         values.type,
         values.name,
         values.phone,
-        values.email,
         ...quoteColumns(values),
         values.message,
         status,

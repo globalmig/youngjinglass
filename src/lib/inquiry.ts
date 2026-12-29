@@ -21,7 +21,7 @@ export type InquiryStatus = (typeof INQUIRY_STATUSES)[number]["value"];
 export type InquiryType = (typeof INQUIRY_TYPES)[number]["value"];
 
 /** 글자 수 제한 */
-export const INQUIRY_MAX = { name: 50, phone: 20, email: 100, car: 100, plate: 20, vin: 17, region: 100, message: 2000 } as const;
+export const INQUIRY_MAX = { name: 50, phone: 20, car: 100, plate: 20, vin: 17, region: 100, message: 2000 } as const;
 
 type TextField = keyof typeof INQUIRY_MAX;
 export type InquiryField = TextField | "parts" | "method" | "agree";
@@ -31,7 +31,6 @@ export type InquiryErrors = Partial<Record<InquiryField, string>>;
 const FIELD_ORDER: InquiryField[] = [
   "name",
   "phone",
-  "email",
   "car",
   "plate",
   "vin",
@@ -75,7 +74,6 @@ export function readInquiry(form: FormData): InquiryValues {
     name: text("name"),
     // 입력은 숫자만 받고, 저장은 읽기 쉽게 010-0000-0000 모양으로 통일
     phone: toPhoneDigits(text("phone")).replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3"),
-    email: text("email"),
     car: text("car"),
     plate: text("plate"),
     vin: text("vin").replace(/[\s-]/g, "").toUpperCase(),
@@ -87,33 +85,30 @@ export function readInquiry(form: FormData): InquiryValues {
   };
 }
 
-/** byAdmin: 관리자가 직접 추가하는 문의. 이메일·차량번호는 선택이고 개인정보 동의를 받지 않습니다. */
+/**
+ * 필수: 문의 종류 · 휴대폰 번호 · 차대번호와 교환 부위(견적 문의) · 개인정보 동의. 나머지는 선택입니다.
+ * byAdmin: 관리자가 직접 추가하는 문의. 차대번호는 선택이고 개인정보 동의를 받지 않습니다.
+ */
 export function validateInquiry(values: InquiryValues, { byAdmin = false } = {}): InquiryErrors {
   const errors: InquiryErrors = {};
   const quote = values.type === "quote";
 
-  if (!values.name) errors.name = "이름을 입력해 주세요.";
   if (!values.phone) errors.phone = "휴대폰 번호를 입력해 주세요.";
   else if (!/^(010-\d{4}|01[16789]-\d{3,4})-\d{4}$/.test(values.phone)) errors.phone = "휴대폰 번호를 확인해 주세요. 예: 01012345678";
-  if (!values.email) {
-    if (!byAdmin) errors.email = "이메일을 입력해 주세요.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) {
-    errors.email = "이메일 주소를 확인해 주세요. 예: example@email.com";
-  }
 
   if (quote) {
-    if (!values.car) errors.car = "차종과 연식을 입력해 주세요.";
-    if (!values.plate && !byAdmin) errors.plate = "차량번호를 입력해 주세요.";
-    // 차대번호에는 I·O·Q를 쓰지 않습니다.
-    if (values.vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(values.vin)) {
-      errors.vin = "차대번호는 영문(I·O·Q 제외)과 숫자 17자리입니다. 모르시면 비워 두셔도 됩니다.";
+    if (!values.vin) {
+      if (!byAdmin) errors.vin = "차대번호를 입력해 주세요.";
+    } else if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(values.vin)) {
+      // 차대번호에는 I·O·Q를 쓰지 않습니다.
+      errors.vin = "차대번호는 영문(I·O·Q 제외)과 숫자 17자리입니다.";
     }
     if (values.parts.length === 0) errors.parts = "교환 부위를 선택해 주세요.";
-    if (!SERVICE_METHODS.some(({ value }) => value === values.method)) errors.method = "받는 방법을 선택해 주세요.";
-    if (values.method === "mobile" && !values.region) errors.region = "출장 지역을 입력해 주세요.";
+    if (values.method && !SERVICE_METHODS.some(({ value }) => value === values.method)) {
+      errors.method = "받는 방법을 다시 선택해 주세요.";
+    }
   }
 
-  if (!values.message) errors.message = "문의 내용을 입력해 주세요.";
   if (!values.agree && !byAdmin) errors.agree = "개인정보 수집·이용에 동의해 주세요.";
 
   for (const key of Object.keys(INQUIRY_MAX) as TextField[]) {
@@ -127,11 +122,11 @@ export function validateInquiry(values: InquiryValues, { byAdmin = false } = {})
 export function quoteColumns(values: InquiryValues) {
   if (values.type !== "quote") return [null, null, null, null, null, null];
   return [
-    values.car,
+    values.car || null,
     values.plate || null,
     values.vin || null,
     JSON.stringify(values.parts),
-    values.method,
-    values.method === "mobile" ? values.region : null,
+    values.method || null,
+    (values.method === "mobile" && values.region) || null,
   ];
 }

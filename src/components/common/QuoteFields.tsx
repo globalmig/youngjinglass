@@ -10,12 +10,12 @@ import { GLASS_PARTS, INQUIRY_MAX, SERVICE_METHODS, type InquiryErrors } from "@
 
 interface QuoteFieldsProps {
   errors: InquiryErrors;
-  /** 차량번호를 선택 입력으로 (관리자) */
-  plateOptional?: boolean;
+  /** 차대번호를 선택 입력으로 (관리자) */
+  vinOptional?: boolean;
   vinHelper?: ReactNode;
 }
 
-export function QuoteFields({ errors, plateOptional, vinHelper }: QuoteFieldsProps) {
+export function QuoteFields({ errors, vinOptional, vinHelper }: QuoteFieldsProps) {
   const [method, setMethod] = useState("");
 
   return (
@@ -24,16 +24,15 @@ export function QuoteFields({ errors, plateOptional, vinHelper }: QuoteFieldsPro
         <Field
           id="car"
           label="차종 · 연식"
-          required
+          hint="(선택)"
           error={errors.car}
           maxLength={INQUIRY_MAX.car}
-          placeholder="예: BENZ E-CLASS 2022"
+          placeholder="예: 모델명 2022년식"
         />
         <Field
           id="plate"
           label="차량번호"
-          required={!plateOptional}
-          hint={plateOptional ? "(선택)" : undefined}
+          hint="(선택)"
           error={errors.plate}
           maxLength={INQUIRY_MAX.plate}
           placeholder="예: 12가 3456"
@@ -42,7 +41,8 @@ export function QuoteFields({ errors, plateOptional, vinHelper }: QuoteFieldsPro
       <Field
         id="vin"
         label="차대번호"
-        hint="(선택)"
+        required={!vinOptional}
+        hint={vinOptional ? "(선택)" : undefined}
         error={errors.vin}
         autoCapitalize="characters"
         autoComplete="off"
@@ -65,7 +65,7 @@ export function QuoteFields({ errors, plateOptional, vinHelper }: QuoteFieldsPro
         ))}
       </ChoiceGroup>
       <div className="flex flex-col gap-3">
-        <ChoiceGroup id="method" label="받는 방법" required error={errors.method} className="grid-cols-2">
+        <ChoiceGroup id="method" label="받는 방법" hint="(선택)" error={errors.method} className="grid-cols-2">
           {SERVICE_METHODS.map(({ value, label }) => (
             <Choice
               key={value}
@@ -83,7 +83,7 @@ export function QuoteFields({ errors, plateOptional, vinHelper }: QuoteFieldsPro
           <Field
             id="region"
             label="출장 지역"
-            required
+            hint="(선택)"
             error={errors.region}
             maxLength={INQUIRY_MAX.region}
             placeholder="예: 서울 강남구 (동까지 입력)"

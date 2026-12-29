@@ -30,8 +30,8 @@ export async function notifyInquiry(id: number, { type, name, car, parts }: Inqu
       text: [
         `홈페이지에 새 ${label}가 접수되었습니다.`,
         "",
-        `이름: ${name}`,
-        ...(type === "quote" ? [`차종 · 연식: ${car}`, `교환 부위: ${parts.join(", ")}`] : []),
+        `이름: ${name || "미입력"}`,
+        ...(type === "quote" ? [`차종 · 연식: ${car || "미입력"}`, `교환 부위: ${parts.join(", ")}`] : []),
         "",
         "연락처와 문의 내용은 관리자 페이지에서 확인해 주세요.",
         ...(host ? [`https://${host}${ADMIN_ROUTES.inquiries}/${id}`] : []),

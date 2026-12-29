@@ -4,7 +4,6 @@
  * 견적·예약 문의 양식 — Figma desktop-inquiry 'form'
  * - 견적 정보는 '견적 문의'일 때만, 출장 지역은 '출장 교환'일 때만 표시합니다. 숨겨도 입력한 값은 남지만 전송되지 않습니다.
  * - 오류는 해당 입력칸 아래에 표시하고 첫 번째 오류로 이동합니다.
- * - '기업 문의'(Figma 제안)는 고객사 확인 후 추가합니다.
  */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -89,7 +88,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
     }
   };
 
-  if (status === "done") return <InquiryDone quote={quote} company={company} />;
+  if (status === "done") return <InquiryDone company={company} />;
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={clearError} className="flex flex-col gap-8">
@@ -114,24 +113,13 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
         <Field
           id="name"
           label="이름"
-          required
+          hint="(선택)"
           error={errors.name}
           autoComplete="name"
           maxLength={INQUIRY_MAX.name}
           placeholder="이름을 입력하세요"
         />
         <PhoneField error={errors.phone} autoComplete="tel" />
-        <Field
-          id="email"
-          label="이메일"
-          required
-          error={errors.email}
-          type="email"
-          autoComplete="email"
-          maxLength={INQUIRY_MAX.email}
-          placeholder="example@email.com"
-          className="md:col-span-2"
-        />
       </div>
 
       <fieldset disabled={!quote} hidden={!quote} aria-label="견적 정보" className="flex min-w-0 flex-col gap-8">
@@ -157,7 +145,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
       <Field
         id="message"
         label="문의 내용"
-        required
+        hint="(선택)"
         multiline
         error={errors.message}
         maxLength={INQUIRY_MAX.message}
@@ -168,7 +156,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
         <div className="text-body-s text-gray-600">
           <p>회사는 온라인 문의를 이용하는 기업 및 개인을 대상으로 아래와 같이 개인정보를 수집하고 있습니다.</p>
           <ol className="list-inside list-decimal">
-            <li>수집 개인정보 항목: 이름, 이메일, 휴대폰 번호, 차대번호, 차량번호</li>
+            <li>수집 개인정보 항목: 이름, 휴대폰 번호, 차대번호, 차량번호</li>
             <li>
               개인정보의 수집 및 이용목적: 문의내용에 대한 확인 및 신속하고 정확한 상담(오류해결 등), 고객불만 발생시 해결
             </li>
@@ -208,7 +196,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
   );
 }
 
-function InquiryDone({ quote, company }: { quote: boolean; company: ContactInfo }) {
+function InquiryDone({ company }: { company: ContactInfo }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
 
@@ -219,9 +207,7 @@ function InquiryDone({ quote, company }: { quote: boolean; company: ContactInfo 
         <h3 ref={headingRef} tabIndex={-1} className="scroll-mt-60 text-heading-3 text-gray-900 outline-none">
           문의가 접수되었습니다
         </h3>
-        <p className="text-body-m text-gray-600">
-          {quote ? "내용을 확인한 뒤 견적서를 보내 드립니다." : "내용을 확인한 뒤 담당자가 연락드립니다."}
-        </p>
+        <p className="text-body-m text-gray-600">내용을 확인한 뒤 담당자가 연락드립니다.</p>
       </div>
       <div className="text-body-s text-gray-800">
         <p>

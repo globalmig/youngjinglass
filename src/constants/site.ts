@@ -41,12 +41,18 @@ export const DEFAULT_COMPANY: CompanyInfo = {
   blog: "https://blog.naver.com/yjinglas",
 };
 
-/** SNS 이름과 아이콘 (푸터에 보이는 순서) */
+/** SNS 이름·로고·브랜드 색 (푸터에 보이는 순서). size는 56px 버튼 안의 로고 크기입니다. */
 export const SNS = [
-  { key: "kakao", label: "카카오톡 채널", icon: "/icons/kakao-channel.svg", size: 20 },
-  { key: "youtube", label: "유튜브", icon: "/icons/youtube.svg", size: 20 },
-  { key: "instagram", label: "인스타그램", icon: "/icons/instagram.svg", size: 20 },
-  { key: "blog", label: "네이버 블로그", icon: "/icons/naver-blog.svg", size: 14 },
+  { key: "kakao", label: "카카오톡 채널", icon: "/icons/kakao-channel.svg", size: 46, color: "bg-[#FFDD00]" },
+  { key: "youtube", label: "유튜브", icon: "/icons/youtube.svg", size: 30, color: "bg-[#FF0000]" },
+  {
+    key: "instagram",
+    label: "인스타그램",
+    icon: "/icons/instagram.svg",
+    size: 34,
+    color: "bg-[radial-gradient(circle_at_30%_107%,#FDF497_0%,#FDF497_5%,#FD5949_45%,#D6249F_60%,#285AEB_90%)]",
+  },
+  { key: "blog", label: "네이버 블로그", icon: "/icons/naver-blog.svg", size: 20, color: "bg-[#03C75A]" },
 ] as const;
 
 /** 메인 배너 문구. 제목과 설명은 줄바꿈(\n)을 그대로 보여 줍니다. */
@@ -60,18 +66,18 @@ export const DEFAULT_HERO_COPY: HeroCopy = {
   eyebrow: "SINCE 1990 · IMPORTED AUTO GLASS",
   title: "35년의 기술로\n수입차 유리를 책임집니다",
   description:
-    "BENZ · BMW · AUDI 등 공식 서비스센터가 믿고 맡기는\n수입자동차 유리 전문 기업, 영진안전유리입니다.",
+    "수입자동차 공식 서비스센터가 믿고 맡기는\n유리 교환 전문 기업, 영진안전유리입니다.",
 };
 
 export interface SitePhoto {
   /** /media/…(관리자에서 올린 사진) 또는 /images/…(기본 사진) */
   src: string;
-  /** 시설 사진의 이름. 배너 사진에는 없습니다. */
+  /** 시설 사진의 이름. 배너·작업 현장 사진에는 없습니다. */
   name?: string;
 }
 
 /** 관리자가 바꾸는 사진 목록 */
-export type PhotoKind = "hero" | "facility";
+export type PhotoKind = "hero" | "work" | "facility";
 
 export const DEFAULT_PHOTOS: Record<PhotoKind, SitePhoto[]> = {
   hero: [
@@ -79,8 +85,15 @@ export const DEFAULT_PHOTOS: Record<PhotoKind, SitePhoto[]> = {
     { src: "/images/main/hero-2.webp" },
     { src: "/images/main/hero-3.webp" },
   ],
+  work: [
+    { src: "/images/main/hero-1.webp" },
+    { src: "/images/main/hero-2.webp" },
+    { src: "/images/main/hero-3.webp" },
+    { src: "/images/main/work-glass.webp" },
+    { src: "/images/main/work-adhesive.webp" },
+  ],
   facility: [
-    { src: "/images/about/facility-exterior.webp", name: "사옥 외경" },
+    { src: "/images/about/facility-building.webp", name: "사옥 외경" },
     { src: "/images/about/facility-office.webp", name: "사무실" },
     { src: "/images/about/facility-lounge.webp", name: "고객 대기실" },
     { src: "/images/about/facility-seoul-warehouse.webp", name: "서울 본사 창고" },

@@ -2,9 +2,9 @@
 
 /**
  * 사진 카드 목록과 추가·수정 창 — Figma admin-main, admin-company-facility
- * 손잡이를 끌거나 앞으로/뒤로 버튼으로 순서를 바꾸면 바로 저장됩니다. 메인 배너에는 이름이 없고 순서로 부릅니다.
+ * 손잡이를 끌거나 앞으로/뒤로 버튼으로 순서를 바꾸면 바로 저장됩니다. 메인 배너·작업 현장 사진에는 이름이 없고 순서로 부릅니다.
  */
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { unstable_rethrow, useRouter } from "next/navigation";
 import { Reorder, useDragControls } from "motion/react";
@@ -41,9 +41,11 @@ interface PhotoBoardProps {
   photos: SitePhoto[];
   title: string;
   description: string;
+  /** 제목 오른쪽 버튼. 한 화면에 사진 목록이 여러 개일 때 추가 버튼을 여기에 둡니다. */
+  action?: ReactNode;
 }
 
-export function PhotoBoard({ kind, photos, title, description }: PhotoBoardProps) {
+export function PhotoBoard({ kind, photos, title, description, action }: PhotoBoardProps) {
   const router = useRouter();
   /** 화면에서 바꾼 순서. 그 뒤에 추가된 사진은 맨 뒤에 붙습니다. */
   const [order, setOrder] = useState<string[]>([]);
@@ -95,17 +97,22 @@ export function PhotoBoard({ kind, photos, title, description }: PhotoBoardProps
 
   return (
     <section aria-label={title} className="flex flex-col gap-6 rounded-2xl bg-white p-5 md:p-8">
-      <div className="flex flex-col gap-1">
-        <h3 className="text-title-1">{title}</h3>
-        <p className="text-caption text-gray-600">{description}</p>
-        {photos.length >= max && (
-          <p className="text-caption text-gray-600">
-            {max}장까지 올릴 수 있습니다. 다른 사진을 넣으려면 기존 사진을 수정하거나 삭제해 주세요.
-          </p>
-        )}
-        {!deletable && min > 0 && (
-          <p className="text-caption text-gray-600">마지막 {min}장은 삭제할 수 없습니다. 수정에서 사진을 바꿔 주세요.</p>
-        )}
+      <div className="flex flex-col items-start gap-4 md:flex-row md:justify-between">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-title-1">{title}</h3>
+          <p className="text-caption text-gray-600">{description}</p>
+          {photos.length >= max && (
+            <p className="text-caption text-gray-600">
+              {max}장까지 올릴 수 있습니다. 다른 사진을 넣으려면 기존 사진을 수정하거나 삭제해 주세요.
+            </p>
+          )}
+          {!deletable && min > 0 && (
+            <p className="text-caption text-gray-600">
+              마지막 {min}장은 삭제할 수 없습니다. 수정에서 사진을 바꿔 주세요.
+            </p>
+          )}
+        </div>
+        {action && <div className="shrink-0">{action}</div>}
       </div>
       <p role="status" className={message.error ? "text-caption text-error" : "sr-only"}>
         {message.text}

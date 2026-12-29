@@ -110,7 +110,7 @@ export default async function DashboardPage() {
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
                       <span className="text-label-m">{carLabel(item)}</span>
                       <span className="text-caption text-gray-600">
-                        {item.name} · {maskPhone(item.phone)}
+                        {[item.name, maskPhone(item.phone)].filter(Boolean).join(" · ")}
                       </span>
                       <span className={cn("text-label-s", item.method === "mobile" ? "text-brand-primary" : "text-gray-600")}>
                         {[methodLabel(item), item.region].filter(Boolean).join(" · ")}
@@ -169,7 +169,7 @@ function RecentTable({ inquiries }: { inquiries: InquirySummary[] }) {
                 <span className="sr-only"> 상세 보기</span>
               </Link>
             </td>
-            <td className="order-4 min-w-0 truncate">{item.name}</td>
+            <td className="order-4 min-w-0 truncate">{item.name || "-"}</td>
             <td className="order-1 w-[calc(100%-7.5rem)] truncate text-body-s text-gray-900 md:w-auto">{carLabel(item)}</td>
             <td className="hidden md:table-cell">{methodLabel(item)}</td>
             <td className="order-5 ml-auto whitespace-nowrap">{toKoreanDate(item.createdAt).replaceAll("-", ".")}</td>

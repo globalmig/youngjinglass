@@ -32,11 +32,12 @@ export async function submitInquiry(form: FormData): Promise<InquiryResult> {
       return { ok: false, reason: "failed" };
     }
 
+    // email: 더 이상 받지 않지만 열이 NOT NULL이라 빈 값을 넣습니다.
     const id = await env.DB.prepare(
       `INSERT INTO inquiries (type, name, phone, email, car, plate, vin, parts, method, region, message, agreed_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) RETURNING id`,
+       VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now')) RETURNING id`,
     )
-      .bind(values.type, values.name, values.phone, values.email, ...quoteColumns(values), values.message)
+      .bind(values.type, values.name, values.phone, ...quoteColumns(values), values.message)
       .first<number>("id");
     // 접수 화면이 메일 발송을 기다리지 않게 합니다.
     if (id) ctx.waitUntil(notifyInquiry(id, values, (await headers()).get("host")));
