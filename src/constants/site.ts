@@ -41,18 +41,36 @@ export const DEFAULT_COMPANY: CompanyInfo = {
   blog: "https://blog.naver.com/yjinglas",
 };
 
-/** SNS 이름·로고·브랜드 색 (푸터에 보이는 순서). size는 56px 버튼 안의 로고 크기입니다. */
+/**
+ * SNS 이름·로고·브랜드 색 (푸터와 플로팅 버튼에 보이는 순서)
+ * shortLabel은 플로팅 버튼의 로고 아래 글자, size는 푸터의 56px 버튼 안의 로고 크기입니다.
+ */
 export const SNS = [
-  { key: "kakao", label: "카카오톡 채널", icon: "/icons/kakao-channel.svg", size: 46, color: "bg-[#FFDD00]" },
-  { key: "youtube", label: "유튜브", icon: "/icons/youtube.svg", size: 30, color: "bg-[#FF0000]" },
+  {
+    key: "kakao",
+    label: "카카오톡 채널",
+    shortLabel: "카카오채널",
+    icon: "/icons/kakao-channel.svg",
+    size: 46,
+    color: "bg-[#FFDD00]",
+  },
+  { key: "youtube", label: "유튜브", shortLabel: "유튜브", icon: "/icons/youtube.svg", size: 30, color: "bg-[#FF0000]" },
   {
     key: "instagram",
     label: "인스타그램",
+    shortLabel: "인스타그램",
     icon: "/icons/instagram.svg",
     size: 34,
     color: "bg-[radial-gradient(circle_at_30%_107%,#FDF497_0%,#FDF497_5%,#FD5949_45%,#D6249F_60%,#285AEB_90%)]",
   },
-  { key: "blog", label: "네이버 블로그", icon: "/icons/naver-blog.svg", size: 20, color: "bg-[#03C75A]" },
+  {
+    key: "blog",
+    label: "네이버 블로그",
+    shortLabel: "블로그",
+    icon: "/icons/naver-blog.svg",
+    size: 20,
+    color: "bg-[#03C75A]",
+  },
 ] as const;
 
 /** 메인 배너 문구. 제목과 설명은 줄바꿈(\n)을 그대로 보여 줍니다. */
