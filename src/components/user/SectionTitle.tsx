@@ -17,6 +17,8 @@ const renderLines = (lines: Lines, breakClass?: string) =>
     ? lines
     : lines.map((line, i) => (
         <Fragment key={i}>
+          {/* 줄을 끊지 않는 화면에서 앞뒤 문장이 붙지 않게 띄어 씁니다. */}
+          {i > 0 && " "}
           {i > 0 && <br className={breakClass} />}
           {line}
         </Fragment>

@@ -14,7 +14,7 @@
     --grid-columns: 4;
     --grid-unit: calc(min(var(--container-content), 100vw - var(--gutter-min) * 2) / var(--grid-columns));
     /* 섹션 상하 여백 (PC 160px = Figma spacing/section) */
-    --spacing-section: 80px;
+    --spacing-section: 60px;
     /* 헤더 높이 (PC 88px = Figma Header) */
     --spacing-header: 64px;
     /* 본문 글자 크기 (PC 값은 tokens.css) */
@@ -24,7 +24,7 @@
     @variant md {
       --gutter-min: 40px;
       --grid-columns: 6;
-      --spacing-section: 120px;
+      --spacing-section: 80px;
       --text-body-m: 1.125rem;
     }
 

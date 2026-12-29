@@ -1,5 +1,5 @@
 /**
- * 하위 페이지 상단 비주얼 — Figma 'Sub Visual' (배경 사진 + 경로·제목·설명, 높이 70vh)
+ * 하위 페이지 상단 비주얼 — Figma 'Sub Visual' (배경 사진 + 경로·제목·설명, 높이: 모바일 40vh, 태블릿 60vh, 데스크탑 70vh)
  *   <SubVisual image="/images/…" breadcrumb={["유리교환 서비스"]} title="유리교환 서비스" description="…" />
  * 헤더가 이 위에 겹칩니다. 쓰는 페이지의 주소는 Header.tsx의 OVERLAY_SECTIONS에 있어야 합니다.
  * 애니메이션(Figma 주석): 배경 preset: parallax / 문구 group order 1
@@ -19,7 +19,7 @@ interface SubVisualProps {
 
 export function SubVisual({ image, breadcrumb, title, description }: SubVisualProps) {
   return (
-    <MotionScope className="relative isolate flex h-[70svh] min-h-[420px] flex-col justify-end overflow-hidden bg-gray-950 px-gutter pt-header pb-12 text-white md:pb-16 lg:min-h-[560px] lg:pb-24">
+    <MotionScope className="relative isolate flex h-[40vh] min-h-fit flex-col justify-end overflow-hidden bg-gray-950 px-gutter pt-[calc(var(--spacing-header)+0.75rem)] pb-8 text-white md:h-[60vh] md:pt-header md:pb-16 lg:h-[70svh] lg:min-h-[560px] lg:pb-24">
       <Parallax className="-z-20">
         <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
       </Parallax>

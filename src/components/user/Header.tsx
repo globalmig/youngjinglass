@@ -9,13 +9,14 @@
  * - 대메뉴에 마우스를 올리면 모든 하위 메뉴가 전체 폭 패널로 펼쳐지고, 올린 메뉴의 열을 강조합니다(레퍼런스: 한화엔진).
  *   펼치면 대메뉴 너비가 160 → 200px로 패널과 같은 속도(0.3s)로 넓어집니다. 1440px보다 좁으면 화면 폭에 맞춰 116px까지 줄어듭니다.
  *   키보드는 Tab으로 펼치고 Esc로 닫습니다. 터치는 첫 번째 탭에 펼치고, 두 번째 탭에 이동합니다.
- * - lg 미만에서는 대메뉴와 전화번호를 숨깁니다. (모바일 메뉴는 모바일 시안 작업 때 추가)
+ * - lg 미만에서는 대메뉴·전화번호·문의 버튼 대신 햄버거 메뉴(MobileMenu)를 보여 줍니다. 열려 있는 동안 항상 Light입니다.
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { Button } from "@/components/common/Button";
 import { Logo } from "@/components/common/Logo";
+import { MobileMenu } from "@/components/user/MobileMenu";
 import { MAIN_MENU, ROUTES } from "@/constants/routes";
 import { SITE_NAME } from "@/constants/site";
 import { cn } from "@/lib/cn";
@@ -45,7 +46,14 @@ export function Header({ tel, telHref }: { tel: string; telHref: string }) {
   const pathname = usePathname();
   const overlay = pathname === ROUTES.home || OVERLAY_SECTIONS.some((section) => pathname.startsWith(section));
   const scrolled = useScrolled(SCROLL_THRESHOLD);
-  const dark = overlay && !scrolled;
+
+  // 모바일 메뉴를 연 페이지의 주소. 다른 페이지로 이동하면 닫습니다.
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  if (menuPath !== null && menuPath !== pathname) setMenuPath(null);
+  const menuOpen = menuPath === pathname;
+  const handleMenuChange = useCallback((next: boolean) => setMenuPath(next ? pathname : null), [pathname]);
+
+  const dark = overlay && !scrolled && !menuOpen;
 
   // 펼친 상태에서 강조할 메뉴의 순서. null이면 닫힌 상태입니다.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -64,7 +72,12 @@ export function Header({ tel, telHref }: { tel: string; telHref: string }) {
     <header
       style={{ "--menu-panel": PANEL_HEIGHT } as CSSProperties}
       onPointerLeave={(e) => e.pointerType === "mouse" && close()}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && close()}
+      onBlur={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        close();
+        // 메뉴의 빈 곳을 누른 경우(relatedTarget 없음)에는 닫지 않습니다.
+        if (e.relatedTarget) setMenuPath(null);
+      }}
       onKeyDown={(e) => {
         if (e.key !== "Escape" || !open) return;
         // 숨겨질 하위 메뉴에 있던 포커스를 대메뉴로 돌려놓습니다.
@@ -72,7 +85,8 @@ export function Header({ tel, telHref }: { tel: string; telHref: string }) {
         close();
       }}
       className={cn(
-        "inset-x-0 top-0 z-50 flex h-header items-center border-b px-gutter transition-colors duration-300 ease-in-out",
+        "inset-x-0 top-0 flex h-header items-center border-b px-gutter transition-colors duration-300 ease-in-out",
+        menuOpen ? "z-55" : "z-50", // 열린 메뉴는 플로팅 문의 버튼(z-50)보다 위
         overlay ? "fixed" : "sticky",
         dark ? "border-gray-400 text-white" : "border-gray-200 text-gray-900",
         dark && open && "border-white/20",
@@ -175,9 +189,12 @@ export function Header({ tel, telHref }: { tel: string; telHref: string }) {
         <a href={telHref} className="hidden text-label-m opacity-90 lg:block">
           {tel}
         </a>
-        <Button variant={dark ? "outline-light" : "outline-dark"} size="s" href={ROUTES.support.inquiry}>
-          견적·예약 문의
-        </Button>
+        <div className="hidden lg:block">
+          <Button variant={dark ? "outline-light" : "outline-dark"} size="s" href={ROUTES.support.inquiry}>
+            견적·예약 문의
+          </Button>
+        </div>
+        <MobileMenu open={menuOpen} onOpenChange={handleMenuChange} pathname={pathname} tel={tel} telHref={telHref} />
       </div>
     </header>
   );

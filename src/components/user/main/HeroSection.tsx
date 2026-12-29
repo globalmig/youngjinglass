@@ -3,6 +3,7 @@
 /**
  * 메인 Hero — Figma 'Hero' (배경 사진 슬라이드 + 고정 문구 + 진행 막대·이전/다음)
  * - 배경만 Swiper(fade)로 바뀌고 문구는 고정입니다. 5초마다 자동 넘김, 마우스를 올리면 멈춥니다.
+ * - 높이: 모바일·태블릿 80vh, 데스크탑은 화면 전체
  * - 진행 막대: 현재 순서/전체 비율(Figma 1/3 = 67px / 200px).
  * - 배경 사진(1~5장)과 문구: 관리자 '메인 화면 관리'에서 바꿉니다. 사진이 1장이면 진행 막대와 이전/다음을 숨깁니다.
  * - 애니메이션(Figma 주석): 배경 preset: parallax / 문구 group order 1 / 진행 막대·이전·다음 group order 2
@@ -27,7 +28,7 @@ export function HeroSection({ slides, copy }: { slides: string[]; copy: HeroCopy
   const [index, setIndex] = useState(0);
 
   return (
-    <MotionScope aria-label="메인 비주얼" className="relative isolate flex h-svh min-h-[640px] flex-col bg-gray-900 lg:min-h-[800px]">
+    <MotionScope aria-label="메인 비주얼" className="relative isolate flex h-[80vh] min-h-[520px] flex-col bg-gray-900 lg:h-svh lg:min-h-[800px]">
       <Parallax className="-z-20">
         <Swiper
           modules={[Autoplay, EffectFade]}
@@ -75,8 +76,9 @@ export function HeroSection({ slides, copy }: { slides: string[]; copy: HeroCopy
         </Reveal>
       </div>
 
+      {/* 아래 여백: 오른쪽 아래 플로팅 문의 버튼이 이전/다음 버튼을 가리지 않게 올립니다. 1920px에서는 Figma 값(72px)입니다. */}
       {slides.length > 1 && (
-        <Reveal preset="group" order={2} className="flex items-center justify-between px-gutter pb-10 lg:pb-18">
+        <Reveal preset="group" order={2} className="flex items-center justify-between px-gutter pb-10 lg:pb-[clamp(4.5rem,18.5rem-11.67vw,7.5rem)]">
           <RevealItem className="flex items-center gap-5 text-base leading-[1.4] font-bold tracking-[-0.005em] text-white">
             <span aria-live="polite">
               <span className="sr-only">현재 슬라이드 </span>

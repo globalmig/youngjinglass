@@ -10,6 +10,10 @@ import { ROUTES } from "@/constants/routes";
 import { MotionScope, Reveal } from "@/lib/motion";
 import { getCompany } from "@/lib/site";
 
+/** 모바일·태블릿에서는 아이콘만 있는 원형 버튼(48px). 글자는 스크린리더용으로 남깁니다. */
+const ICON_BUTTON = "w-12 px-0! lg:w-auto lg:px-6!";
+const ICON_BUTTON_LABEL = "sr-only lg:not-sr-only";
+
 export async function ContactSection() {
   const { hours, roadAddress, tel, telHref, kakao } = await getCompany();
   const info: { icon: IconName; label: string; value: string[] | string }[] = [
@@ -29,12 +33,12 @@ export async function ContactSection() {
               홈페이지 간편문의
             </Button>
             {kakao && (
-              <Button variant="outline-light" icon={null} leadingIcon={<KakaoIcon />} href={kakao}>
-                카카오채널
+              <Button variant="outline-light" icon={null} leadingIcon={<KakaoIcon />} href={kakao} className={ICON_BUTTON}>
+                <span className={ICON_BUTTON_LABEL}>카카오채널</span>
               </Button>
             )}
-            <Button variant="outline-light" icon={null} leadingIcon="call" href={telHref}>
-              전화 문의
+            <Button variant="outline-light" icon={null} leadingIcon="call" href={telHref} className={ICON_BUTTON}>
+              <span className={ICON_BUTTON_LABEL}>전화 문의</span>
             </Button>
           </div>
         </div>

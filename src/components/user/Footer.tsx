@@ -34,7 +34,7 @@ export async function Footer() {
           <ul className="flex flex-wrap gap-x-8 gap-y-3 lg:gap-12">
             {MAIN_MENU.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-label-m text-white opacity-85 hover:opacity-100">
+                <Link href={item.href} className="text-label-s text-white opacity-85 hover:opacity-100 lg:text-label-m">
                   {item.label}
                 </Link>
               </li>

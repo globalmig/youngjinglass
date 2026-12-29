@@ -1,5 +1,5 @@
 /**
- * 메인 Partnership — Figma 'Partnership' (제목 + 카드 3개)
+ * 메인 Partnership — Figma 'Partnership' (제목 + 카드 3개: 태블릿부터 왼쪽 1개·오른쪽 2개)
  * 애니메이션(Figma 주석): inner group order 1(제목·버튼 → 카드 순차)
  */
 import { Button } from "@/components/common/Button";
@@ -34,7 +34,7 @@ export function PartnershipSection() {
           </Button>
         </RevealItem>
 
-        <RevealItem className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <RevealItem className="grid gap-4 md:grid-cols-2 lg:gap-6">
           <article className="flex flex-col gap-8 rounded-2xl border border-gray-200 bg-white p-8 lg:gap-10 lg:p-14">
             <div className="flex flex-col gap-4 lg:gap-5">
               <h3 className="text-heading-3 text-gray-900">공식 서비스센터 전담 파트너십</h3>

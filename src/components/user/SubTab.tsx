@@ -1,6 +1,7 @@
 /**
  * 하위 페이지 이동 탭 — Figma 'Sub Tab' (현재 페이지만 진한 글자 + 밑줄)
  *   <SubTab label="유리교환 서비스" items={SERVICE_MENU} current={ROUTES.services.why} />
+ * 모바일·태블릿에서는 스크롤해도 헤더 아래에 고정됩니다. (페이지의 <main> 바로 아래에 둬야 끝까지 고정됩니다)
  * 화면보다 넓어지면 가로로 스크롤됩니다.
  */
 import Link from "next/link";
@@ -15,7 +16,7 @@ interface SubTabProps {
 
 export function SubTab({ label, items, current }: SubTabProps) {
   return (
-    <nav aria-label={label} className="overflow-x-auto border-b border-gray-200 bg-white">
+    <nav aria-label={label} className="sticky top-header z-40 overflow-x-auto border-b border-gray-200 bg-white lg:static">
       <ul className="mx-auto flex w-max md:gap-4 lg:gap-8">
         {items.map((item) => {
           const active = item.href === current;

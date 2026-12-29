@@ -22,7 +22,7 @@ export async function OverviewSection() {
           <RevealItem>
             <SectionTitle eyebrow="OVERVIEW" title={["1990년부터 이어온 장인정신으로", "수입차 유리의 표준을 제시합니다"]} />
           </RevealItem>
-          <RevealItem className="flex flex-col gap-6 text-body-l text-gray-600 md:ml-auto md:w-grid-4 lg:w-grid-6 lg:gap-8">
+          <RevealItem className="flex flex-col gap-6 text-body-l text-gray-600 lg:ml-auto lg:w-grid-6 lg:gap-8">
             {MESSAGE.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
