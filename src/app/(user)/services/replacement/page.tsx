@@ -28,7 +28,7 @@ export default function ReplacementPage() {
       <PageIntro
         eyebrow="IMPORTED CAR GLASS"
         title={["차종에 맞는 정품 유리로", "처음 그대로 교환합니다"]}
-        description="수입차 유리 90% 이상을 상시 보유해, 재고 확인 후 바로 작업 일정을 잡아 드립니다. 직수입 유통망으로 가격 부담은 낮추고, 차종 · 연식에 맞는 정품 유리만 사용합니다."
+        description="수입차 유리 90% 이상을 상시 보유해, 재고 확인 후 바로 작업 일정을 잡아 드립니다. 직수입 유통망으로 가격 부담은 낮추고, 차종 · 연식에 맞는 정품 유리를 기본으로 사용합니다."
       />
       <ProcessSection />
       <StandardWorkSection />
