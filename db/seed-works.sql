@@ -205,7 +205,7 @@ INSERT OR REPLACE INTO works (id, brand, title, cover, body, published_at) VALUE
 INSERT OR REPLACE INTO works (id, brand, title, cover, body, published_at) VALUES (213, 'BENZ', 'BENZ E-CLASS 전면유리 교환', '/media/works/213/cover.webp', '{"type":"doc","content":[{"type":"image","attrs":{"src":"/media/works/213/01.webp","width":725,"height":640}},{"type":"image","attrs":{"src":"/media/works/213/02.webp","width":725,"height":408}},{"type":"image","attrs":{"src":"/media/works/213/03.webp","width":725,"height":408}},{"type":"image","attrs":{"src":"/media/works/213/04.webp","width":725,"height":408}},{"type":"image","attrs":{"src":"/media/works/213/05.webp","width":725,"height":723}},{"type":"image","attrs":{"src":"/media/works/213/06.webp","width":725,"height":408}},{"type":"image","attrs":{"src":"/media/works/213/07.webp","width":725,"height":723}}]}', '2026-12-02');
 
 -- 작업 사례 상세 하단의 공통 문구
-INSERT OR REPLACE INTO settings (key, value) VALUES ('work_notice', '{"title": "영진안전유리 안내", "body": "안녕하세요. (주)영진안전유리입니다.\n저희는 합리적인 가격과 빠른 교환으로 고객님께 최상의 서비스를 드리고 있습니다.\nB품(After Market) 유리로 인한 문제를 막기 위해, 영진안전유리는 정품 유리만 취급합니다.\n예약 문의는 전화로 주시면 가장 빠르게 확인해 드립니다. 감사합니다."}');
+INSERT OR REPLACE INTO settings (key, value) VALUES ('work_notice', '{"title": "영진안전유리 안내", "body": "안녕하세요. (주)영진안전유리입니다.\n저희는 합리적인 가격과 빠른 교환으로 고객님께 최상의 서비스를 드리고 있습니다.\n영진안전유리는 차종에 맞는 정품 유리를 기본으로 사용합니다.\n예약 문의는 전화로 주시면 가장 빠르게 확인해 드립니다. 감사합니다."}');
 -- 교환 부위 (migrations/0007과 같은 기준)
 UPDATE works SET parts = CASE
   WHEN title LIKE '%전면유리%' THEN '["전면 유리"]'
