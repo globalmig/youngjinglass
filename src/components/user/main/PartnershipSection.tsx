@@ -10,7 +10,7 @@ import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
 const SCOPES = ["유리 교환", "탈부착", "워런티(Warranty)", "리콜(Recall)"];
 const SUB_CARDS = [
   {
-    title: "신차 PDI 센터 운영",
+    title: "신차 PDI 센터 협업",
     body: "수입 신차가 고객에게 인도되기 전, 유리 상태를 점검하고 필요한 작업을 수행합니다.",
   },
   {
