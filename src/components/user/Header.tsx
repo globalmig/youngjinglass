@@ -2,7 +2,7 @@
 
 /**
  * 공통 헤더 — Figma 'Header' (Theme=Dark | Light), 화면 상단에 항상 고정
- * - 메인(/)과 상단 비주얼이 있는 페이지(OVERLAY_SECTIONS): fixed로 사진 위에 겹칩니다. 맨 위에서는 Dark(투명·흰 글자), 스크롤을 내리면 Light(흰 배경·진한 글자)로 바뀝니다.
+ * - 상단 비주얼이 있는 페이지(OVERLAY_SECTIONS, 메인은 HOME_OVERLAY가 true일 때): fixed로 사진 위에 겹칩니다. 맨 위에서는 Dark(투명·흰 글자), 스크롤을 내리면 Light(흰 배경·진한 글자)로 바뀝니다.
  * - 그 밖의 하위 페이지: sticky로 본문을 밀어내며 항상 Light입니다.
  * - 로고는 두 가지를 겹쳐 두고 투명도로 전환해 깜빡임 없이 바뀝니다.
  * - 현재 주소가 속한 대메뉴는 브랜드 색·굵은 글자로 표시합니다(구역 주소: constants/routes.ts의 section).
@@ -24,6 +24,9 @@ import { cn } from "@/lib/cn";
 /** 상단 비주얼(SubVisual)이 있어 헤더가 겹치는 구역 */
 const OVERLAY_SECTIONS = ["/services/"];
 
+/** 메인에서 헤더를 히어로 위에 겹칠지 여부. 사진 히어로(HeroSection)는 true, 동영상 히어로(HeroVideoSection)는 false */
+const HOME_OVERLAY: boolean = false;
+
 /** 펼친 패널 높이: 가장 긴 하위 메뉴 줄 수 × 44px + 위아래 여백 24px씩 */
 const PANEL_HEIGHT = `${Math.max(...MAIN_MENU.map((item) => item.children.length)) * 2.75 + 3}rem`;
 
@@ -44,7 +47,7 @@ function useScrolled(threshold: number) {
 
 export function Header({ tel, telHref }: { tel: string; telHref: string }) {
   const pathname = usePathname();
-  const overlay = pathname === ROUTES.home || OVERLAY_SECTIONS.some((section) => pathname.startsWith(section));
+  const overlay = (HOME_OVERLAY && pathname === ROUTES.home) || OVERLAY_SECTIONS.some((section) => pathname.startsWith(section));
   const scrolled = useScrolled(SCROLL_THRESHOLD);
 
   // 모바일 메뉴를 연 페이지의 주소. 다른 페이지로 이동하면 닫습니다.
