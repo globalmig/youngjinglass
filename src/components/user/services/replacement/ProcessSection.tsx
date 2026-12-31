@@ -48,7 +48,7 @@ export function ProcessSection() {
         <RevealItem className="flex flex-col items-start gap-3 rounded-2xl bg-white p-6 md:flex-row md:items-center md:gap-4 lg:px-8">
           <span className="rounded-full bg-brand-primary-50 px-3 py-1 text-label-s text-brand-primary">TIP</span>
           <p className="text-label-m text-gray-900 lg:text-label-l">
-            차대번호는 자동차 등록증 오른쪽 위 또는 차대에 붙어 있습니다. (차량마다 위치가 다를 수 있습니다)
+            차대번호는 자동차 등록증 오른쪽 위 또는 차체에 붙어 있습니다. (차량마다 위치가 다를 수 있습니다)
           </p>
         </RevealItem>
       </Reveal>
