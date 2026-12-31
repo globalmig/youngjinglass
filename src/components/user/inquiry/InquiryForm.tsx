@@ -134,7 +134,7 @@ export function InquiryForm({ defaultType, turnstileSiteKey, company }: InquiryF
                   <Icon name="expand_more" className="size-4 transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="pt-1">
-                  차대번호는 자동차 등록증 오른쪽 위 또는 차대에 붙어 있습니다. (차량마다 위치가 다를 수 있습니다)
+                  차대번호는 자동차 등록증 오른쪽 위 또는 차체에 붙어 있습니다. (차량마다 위치가 다를 수 있습니다)
                 </p>
               </details>
             </div>

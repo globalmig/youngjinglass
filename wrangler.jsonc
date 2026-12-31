@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	// OpenNext 산출물(.open-next/worker.js)을 감싼 진입 파일
+	"main": "worker.ts",
 	"name": "youngjinglass",
 	"compatibility_date": "2026-12-16",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
